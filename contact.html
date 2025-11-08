@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MANTARO Luxury Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --white: #ffffff; --black: #000000; --dark-bg: #0a0a0a; --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0; --dark-gray: #616161; --charcoal: #333333;
+            --accent: #7a7a7a; --accent-light: #9e9e9e; --accent-dark: #555555;
+        }
+        body { font-family: 'Montserrat', sans-serif; color: var(--black); background-color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; font-weight: 600; margin-bottom: 1rem; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        button { cursor: pointer; border: none; outline: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        img { max-width: 100%; height: auto; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Top Bar */
+        .top-bar { background-color: var(--black); color: var(--white); padding: 8px 0; font-size: 12px; }
+        .top-bar-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Main Header */
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--white); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); position: relative; z-index: 999; }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 40px; display: flex; align-items: center; }
+        .logo-img img { height: 100%; width: auto; filter: grayscale(100%) contrast(200%); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--black); letter-spacing: 1.5px; margin-left: 8px; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .search-container { position: relative; }
+        .search-input { padding: 10px 15px; padding-right: 40px; border: 1px solid var(--medium-gray); border-radius: 30px; font-size: 14px; width: 200px; transition: all 0.3s ease; }
+        .search-input:focus { width: 250px; outline: none; border-color: var(--dark-gray); }
+        .search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; color: var(--dark-gray); font-size: 16px; }
+        .profile-icon, .cart-icon { position: relative; color: var(--charcoal); font-size: 20px; transition: color 0.3s ease; }
+        .profile-icon:hover, .cart-icon:hover { color: var(--black); }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, var(--dark-gray), var(--black)); color: var(--white); font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        /* Navigation Sidebar */
+        .nav-sidebar { position: fixed; top: 0; right: 0; width: 300px; height: 100vh; background-color: var(--white); box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); z-index: 1000; padding: 20px; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+        .nav-sidebar.active { transform: translateX(0); }
+        .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); }
+        .nav-close { background: none; font-size: 24px; color: var(--charcoal); }
+        .nav-container { display: flex; flex-direction: column; height: 100%; }
+        .nav-wrapper { flex: 1; overflow-y: auto; margin-bottom: 20px; }
+        .nav-menu { list-style: none; }
+        .nav-item { margin: 10px 0; }
+        .nav-link { font-weight: 500; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 15px; position: relative; display: flex; justify-content: space-between; align-items: center; color: var(--charcoal); border-radius: 5px; transition: all 0.3s ease; }
+        .nav-link:hover, .nav-link.active { background-color: var(--light-gray); color: var(--black); }
+        .nav-icons { display: flex; flex-direction: column; gap: 15px; padding-top: 20px; border-top: 1px solid var(--light-gray); }
+        .icon-btn { display: flex; align-items: center; background: none; font-size: 16px; padding: 12px 15px; color: var(--charcoal); transition: all 0.3s ease; border-radius: 5px; text-align: left; }
+        .icon-btn:hover { background-color: var(--light-gray); color: var(--black); }
+        .icon-btn i { margin-right: 10px; width: 20px; text-align: center; }
+        .hamburger { background: none; font-size: 24px; color: var(--charcoal); display: flex; align-items: center; justify-content: center; }
+        
+        /* Overlay */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        /* Contact Hero Section */
+        .contact-hero { height: 50vh; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); margin-bottom: 60px; }
+        .contact-hero-content { max-width: 800px; padding: 0 20px; }
+        .contact-hero-title { font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: 2px; }
+        .contact-hero-subtitle { font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 400; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+        .btn:hover { background-color: var(--charcoal); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        
+        /* Contact Section */
+        .contact-section { padding: 60px 0; }
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h2, .contact-form h2 { font-size: 2.5rem; margin-bottom: 2rem; color: var(--charcoal); position: relative; }
+        .contact-info h2:after, .contact-form h2:after { content: ''; position: absolute; bottom: -10px; left: 0; width: 60px; height: 3px; background-color: var(--black); }
+        .contact-details { margin-bottom: 40px; }
+        .contact-item { display: flex; align-items: flex-start; margin-bottom: 25px; }
+        .contact-icon { background-color: var(--light-gray); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0; }
+        .contact-icon i { font-size: 20px; color: var(--dark-gray); }
+        .contact-text h4 { font-size: 18px; margin-bottom: 5px; color: var(--charcoal); }
+        .contact-text p { color: var(--dark-gray); }
+        .social-links { display: flex; gap: 15px; }
+        .social-link { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: var(--light-gray); border-radius: 50%; transition: all 0.3s ease; }
+        .social-link:hover { background-color: var(--black); color: var(--white); transform: translateY(-3px); }
+        
+        /* Contact Form */
+        .contact-form { background-color: var(--light-gray); padding: 40px; border-radius: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--charcoal); }
+        .form-input, .form-textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--medium-gray); border-radius: 2px; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--dark-gray); }
+        .form-textarea { height: 150px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 15px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-top: 10px; }
+        .submit-btn:hover { background-color: var(--charcoal); }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--charcoal);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--black);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: var(--white);
+            font-weight: 500;
+            color: var(--charcoal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        /* Newsletter */
+        .newsletter { background-color: var(--black); color: var(--white); padding: 60px 0; text-align: center; }
+        .newsletter-title { font-size: 2rem; margin-bottom: 1.5rem; color: var(--white); }
+        .newsletter-text { max-width: 600px; margin: 0 auto 2rem; opacity: 0.8; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; }
+        .newsletter-input { flex: 1; padding: 12px 20px; border: none; outline: none; font-family: 'Montserrat', sans-serif; }
+        .newsletter-btn { background-color: var(--dark-gray); color: var(--white); padding: 0 25px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .newsletter-btn:hover { background-color: var(--charcoal); }
+        
+        /* Footer */
+        footer { background-color: var(--black); color: var(--white); padding: 60px 0 30px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-col h4:after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background-color: var(--dark-gray); }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { opacity: 0.8; }
+        .footer-links a:hover { opacity: 1; color: var(--medium-gray); }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: rgba(255, 255, 255, 0.1); border-radius: 50%; }
+        .social-links a:hover { background-color: var(--dark-gray); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; opacity: 0.7; }
+        
+        /* Authentication Modal */
+        .auth-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center; z-index: 1005; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .auth-modal.active { opacity: 1; visibility: visible; }
+        .auth-content { background-color: var(--white); width: 90%; max-width: 450px; border-radius: 5px; position: relative; padding: 30px; }
+        .auth-close { position: absolute; top: 15px; right: 15px; background: none; font-size: 24px; color: var(--charcoal); }
+        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 1px solid var(--light-gray); }
+        .auth-tab { flex: 1; text-align: center; padding: 12px; background: none; font-weight: 500; color: var(--dark-gray); border-bottom: 2px solid transparent; }
+        .auth-tab.active { color: var(--black); border-bottom-color: var(--black); }
+        .auth-form { display: flex; flex-direction: column; gap: 15px; display: none; }
+        .auth-form.active { display: flex; }
+        .auth-input { padding: 12px 15px; border: 1px solid var(--medium-gray); border-radius: 2px; font-family: 'Montserrat', sans-serif; }
+        .auth-input:focus { outline: none; border-color: var(--dark-gray); }
+        .auth-btn { padding: 12px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-top: 10px; }
+        .auth-btn:hover { background-color: var(--charcoal); }
+        .auth-error { color: #d32f2f; font-size: 14px; margin-top: 5px; display: none; }
+        .auth-error.active { display: block; }
+        .auth-success { color: #2e7d32; font-size: 14px; margin-top: 5px; display: none; }
+        .auth-success.active { display: block; }
+        .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; }
+        .auth-switch-btn { background: none; color: var(--dark-gray); text-decoration: underline; margin-left: 5px; }
+        .user-menu { position: relative; }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); border-radius: 5px; padding: 10px 0; min-width: 150px; display: none; z-index: 100; }
+        .user-menu.active .user-dropdown { display: block; }
+        .user-dropdown-item { display: block; padding: 8px 15px; font-size: 14px; color: var(--charcoal); transition: all 0.3s ease; }
+        .user-dropdown-item:hover { background-color: var(--light-gray); color: var(--black); }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .contact-hero-title { font-size: 3rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero { height: 40vh; }
+            .contact-hero-title { font-size: 2.5rem; }
+            .contact-hero-subtitle { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .search-container { display: none; }
+            .logo-text { font-size: 24px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-input { margin-bottom: 10px; }
+            .top-bar-container { flex-direction: column; gap: 5px; }
+            .footer-container { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 576px) {
+            .contact-hero-title { font-size: 2rem; }
+            .contact-section { padding: 40px 0; }
+            .contact-form { padding: 25px; }
+            .faq-section { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-text">FREE SHIPPING ON ALL ORDERS OVER $200</div>
+        </div>
+    </div>
+    
+    <!-- Main Header -->
+    <div class="main-header">
+        <div class="logo">
+            <a href="index.html" style="display: flex; align-items: center;">
+                <div class="logo-img">
+                    <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="MANTARO Logo">
+                </div>
+                <div class="logo-text">MANTARO</div>
+            </a>
+        </div>
+        
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-menu" id="userMenu">
+                <a href="#" class="profile-icon" id="profileIcon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" class="user-dropdown-item" id="authSignIn">Sign In</a>
+                    <a href="#" class="user-dropdown-item" id="authSignUp">Sign Up</a>
+                    <a href="#" class="user-dropdown-item" id="userOrders" style="display: none;">My Orders</a>
+                    <a href="#" class="user-dropdown-item" id="authSignOut" style="display: none;">Sign Out</a>
+                </div>
+            </div>
+            
+            <a href="#" class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </a>
+            
+            <button class="hamburger" id="navHamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="pageOverlay"></div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <button class="auth-close" id="authClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="signin">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form class="auth-form active" id="signInForm" data-form="signin">
+                <input type="email" class="auth-input" id="signInEmail" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signInPassword" placeholder="Password" required>
+                <div class="auth-error" id="signInError"></div>
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signUpForm" data-form="signup">
+                <input type="text" class="auth-input" id="signUpName" placeholder="Full Name" required>
+                <input type="email" class="auth-input" id="signUpEmail" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signUpPassword" placeholder="Password" required>
+                <input type="password" class="auth-input" id="signUpConfirmPassword" placeholder="Confirm Password" required>
+                <div class="auth-error" id="signUpError"></div>
+                <div class="auth-success" id="signUpSuccess"></div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            
+            <div class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button class="auth-switch-btn" id="authSwitchBtn">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <div class="nav-sidebar" id="navSidebar">
+        <div class="nav-header">
+            <h3>Menu</h3>
+            <button class="nav-close" id="navClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-wrapper">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-icons">
+                <button class="icon-btn" id="navProfile">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Contact Hero Section -->
+        <section class="contact-hero">
+            <div class="contact-hero-content">
+                <h1 class="contact-hero-title">Get In Touch</h1>
+                <p class="contact-hero-subtitle">We're here to help with any questions about our products or services</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-container">
+                    <!-- Contact Information -->
+                    <div class="contact-info">
+                        <h2>Contact Information</h2>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Phone Number</h4>
+                                    <p>+1 (234) 567-8900</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Email Address</h4>
+                                    <p>info@mantaro.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-connect">
+                            <h3>Follow Us</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" id="name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" class="form-textarea" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p style="text-align: center; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Find answers to common questions about our products, shipping, returns, and more.
+                </p>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is your return policy?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We offer a 30-day return policy for all items in their original condition with tags attached. Items must be unworn, unwashed, and in their original packaging. Final sale items are not eligible for return.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How long does shipping take?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Standard shipping takes 5-7 business days. Express shipping is available for 2-3 business days. International shipping times vary by location but typically take 7-14 business days.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer international shipping?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by destination. You can view the full list of countries we ship to during checkout.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How can I track my order?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Once your order has shipped, you will receive a tracking number via email. You can use this tracking number on our website or the carrier's website to track your package.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you have physical stores?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we have flagship stores in Paris, New York, and Tokyo. Visit our store locator page for addresses and opening hours of all our locations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What payment methods do you accept?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and Apple Pay. All transactions are secure and encrypted.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer gift wrapping?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer premium gift wrapping services for an additional $10. You can select this option during checkout and include a personalized message.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <div class="container">
+                <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+                <p class="newsletter-text">Stay updated with our latest collections, exclusive offers, and fashion tips.</p>
+                
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h4>MANTARO</h4>
+                        <p>Luxury fashion apparel designed for the modern individual who appreciates quality, style, and sophistication.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Men's Collection</a></li>
+                            <li><a href="#">Women's Collection</a></li>
+                            <li><a href="#">Kids' Collection</a></li>
+                            <li><a href="#">Accessories</a></li>
+                            <li><a href="#">Footwear</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                            <li><i class="fas fa-envelope"></i> info@mantaro.com</li>
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Ave, New York, NY</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 MANTARO. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Supabase Configuration - REPLACE WITH YOUR ACTUAL CREDENTIALS
+        const SUPABASE_URL = 'https://your-project.supabase.co';
+        const SUPABASE_ANON_KEY = 'your-anon-key';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Global Variables
+        let currentUser = null;
+
+        // DOM Elements
+        const overlay = document.getElementById('pageOverlay');
+        const hamburger = document.getElementById('navHamburger');
+        const navSidebar = document.getElementById('navSidebar');
+        const navClose = document.getElementById('navClose');
+
+        // Auth DOM Elements
+        const authModal = document.getElementById('authModal');
+        const authClose = document.getElementById('authClose');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const signinForm = document.getElementById('signInForm');
+        const signupForm = document.getElementById('signUpForm');
+        const signinError = document.getElementById('signInError');
+        const signupError = document.getElementById('signUpError');
+        const signupSuccess = document.getElementById('signUpSuccess');
+        const authSwitchBtn = document.getElementById('authSwitchBtn');
+        const authSwitchText = document.getElementById('authSwitchText');
+        const profileIcon = document.getElementById('profileIcon');
+        const userMenu = document.getElementById('userMenu');
+        const userDropdown = document.getElementById('userDropdown');
+        const authSignin = document.getElementById('authSignIn');
+        const authSignup = document.getElementById('authSignUp');
+        const userOrders = document.getElementById('userOrders');
+        const authSignout = document.getElementById('authSignOut');
+        const navProfile = document.getElementById('navProfile');
+
+        // Contact Form
+        const contactForm = document.getElementById('contactForm');
+        const newsletterForm = document.getElementById('newsletterForm');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            initAuth();
+            setupFAQ();
+        });
+
+        // Initialize Authentication
+        async function initAuth() {
+            // Check for existing session
+            const { data, error } = await supabase.auth.getSession();
+            if (data.session) {
+                currentUser = data.session.user;
+                updateAuthUI();
+            }
+            
+            // Listen for auth state changes
+            supabase.auth.onAuthStateChange((event, session) => {
+                if (event === 'SIGNED_IN' && session) {
+                    currentUser = session.user;
+                    updateAuthUI();
+                    closeAuthModal();
+                } else if (event === 'SIGNED_OUT') {
+                    currentUser = null;
+                    updateAuthUI();
+                }
+            });
+        }
+
+        // Update Authentication UI
+        function updateAuthUI() {
+            if (currentUser) {
+                // User is logged in
+                authSignin.style.display = 'none';
+                authSignup.style.display = 'none';
+                userOrders.style.display = 'block';
+                authSignout.style.display = 'block';
+                
+                // Update profile icon to show user is logged in
+                profileIcon.innerHTML = '<i class="fas fa-user-check"></i>';
+                navProfile.innerHTML = '<i class="fas fa-user-check"></i> Profile';
+            } else {
+                // User is not logged in
+                authSignin.style.display = 'block';
+                authSignup.style.display = 'block';
+                userOrders.style.display = 'none';
+                authSignout.style.display = 'none';
+                
+                // Reset profile icon
+                profileIcon.innerHTML = '<i class="fas fa-user"></i>';
+                navProfile.innerHTML = '<i class="fas fa-user"></i> Profile';
+            }
+        }
+
+        // Setup FAQ functionality
+        function setupFAQ() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Navigation functionality
+            hamburger.addEventListener('click', openNav);
+            navClose.addEventListener('click', closeNav);
+            overlay.addEventListener('click', function() {
+                closeNav();
+                closeAuthModal();
+            });
+            
+            // Contact form
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to your server
+                console.log('Contact form submitted:', { name, email, subject, message });
+                
+                // Show success message
+                alert('Thank you for your message! We will get back to you within 24 hours.');
+                
+                // Reset form
+                contactForm.reset();
+            });
+            
+            // Newsletter form
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+                this.reset();
+            });
+            
+            // Authentication
+            authClose.addEventListener('click', closeAuthModal);
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Auth forms
+            signinForm.addEventListener('submit', handleSignIn);
+            signupForm.addEventListener('submit', handleSignUp);
+            
+            // Auth switch
+            authSwitchBtn.addEventListener('click', function() {
+                const currentTab = document.querySelector('.auth-tab.active').getAttribute('data-tab');
+                if (currentTab === 'signin') {
+                    switchAuthTab('signup');
+                } else {
+                    switchAuthTab('signin');
+                }
+            });
+            
+            // User menu
+            profileIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                userMenu.classList.toggle('active');
+            });
+            
+            // User dropdown items
+            authSignin.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signin');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signup');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignout.addEventListener('click', function(e) {
+                e.preventDefault();
+                handleSignOut();
+                userMenu.classList.remove('active');
+            });
+            
+            userOrders.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Order history feature coming soon!');
+                userMenu.classList.remove('active');
+            });
+            
+            // Navigation profile button
+            navProfile.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (currentUser) {
+                    alert('Profile page coming soon!');
+                } else {
+                    openAuthModal();
+                    switchAuthTab('signin');
+                }
+                closeNav();
+            });
+        }
+
+        // Navigation Functions
+        function openNav() {
+            navSidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNav() {
+            navSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Authentication Functions
+        function openAuthModal() {
+            authModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetAuthForms();
+        }
+
+        function switchAuthTab(tabName) {
+            // Update active tab
+            authTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update active form
+            authForms.forEach(form => {
+                form.classList.remove('active');
+                if (form.getAttribute('data-form') === tabName) {
+                    form.classList.add('active');
+                }
+            });
+            
+            // Update switch text and button
+            if (tabName === 'signin') {
+                authSwitchText.textContent = "Don't have an account?";
+                authSwitchBtn.textContent = "Sign Up";
+            } else {
+                authSwitchText.textContent = "Already have an account?";
+                authSwitchBtn.textContent = "Sign In";
+            }
+            
+            resetAuthForms();
+        }
+
+        function resetAuthForms() {
+            // Clear form inputs
+            document.getElementById('signInEmail').value = '';
+            document.getElementById('signInPassword').value = '';
+            document.getElementById('signUpName').value = '';
+            document.getElementById('signUpEmail').value = '';
+            document.getElementById('signUpPassword').value = '';
+            document.getElementById('signUpConfirmPassword').value = '';
+            
+            // Clear error messages
+            signinError.textContent = '';
+            signinError.classList.remove('active');
+            signupError.textContent = '';
+            signupError.classList.remove('active');
+            signupSuccess.textContent = '';
+            signupSuccess.classList.remove('active');
+        }
+
+        async function handleSignIn(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signInEmail').value;
+            const password = document.getElementById('signInPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                signinError.textContent = 'Please fill in all fields';
+                signinError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+                
+                if (error) {
+                    signinError.textContent = error.message;
+                    signinError.classList.add('active');
+                }
+            } catch (error) {
+                signinError.textContent = 'An unexpected error occurred';
+                signinError.classList.add('active');
+            }
+        }
+
+        async function handleSignUp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signUpName').value;
+            const email = document.getElementById('signUpEmail').value;
+            const password = document.getElementById('signUpPassword').value;
+            const confirmPassword = document.getElementById('signUpConfirmPassword').value;
+            
+            // Basic validation
+            if (!name || !email || !password || !confirmPassword) {
+                signupError.textContent = 'Please fill in all fields';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                signupError.textContent = 'Passwords do not match';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password.length < 6) {
+                signupError.textContent = 'Password must be at least 6 characters';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: name
+                        }
+                    }
+                });
+                
+                if (error) {
+                    signupError.textContent = error.message;
+                    signupError.classList.add('active');
+                } else {
+                    signupSuccess.textContent = 'Registration successful! Please check your email to confirm your account.';
+                    signupSuccess.classList.add('active');
+                    signupError.classList.remove('active');
+                    
+                    // Clear form
+                    document.getElementById('signUpName').value = '';
+                    document.getElementById('signUpEmail').value = '';
+                    document.getElementById('signUpPassword').value = '';
+                    document.getElementById('signUpConfirmPassword').value = '';
+                }
+            } catch (error) {
+                signupError.textContent = 'An unexpected error occurred';
+                signupError.classList.add('active');
+            }
+        }
+
+        async function handleSignOut() {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+                console.error('Error signing out:', error);
+            }
+        }
+    </script>
+</body>
+</html>

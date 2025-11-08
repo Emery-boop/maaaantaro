@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MANTARO | Luxury Fashion House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --white: #ffffff; --black: #000000; --dark-bg: #0a0a0a; --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0; --dark-gray: #616161; --charcoal: #333333;
+            --accent: #7a7a7a; --accent-light: #9e9e9e; --accent-dark: #555555;
+            --success: #4caf50; --error: #f44336;
+        }
+        body { font-family: 'Montserrat', sans-serif; color: var(--black); background-color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; font-weight: 600; margin-bottom: 1rem; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        button { cursor: pointer; border: none; outline: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        img { max-width: 100%; height: auto; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Top Bar */
+        .top-bar { background-color: var(--black); color: var(--white); padding: 8px 0; font-size: 12px; }
+        .top-bar-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Main Header */
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--white); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); position: relative; z-index: 999; }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 40px; display: flex; align-items: center; }
+        .logo-img img { height: 100%; width: auto; filter: grayscale(100%) contrast(200%); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--black); letter-spacing: 1.5px; margin-left: 8px; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .search-container { position: relative; }
+        .search-input { padding: 10px 15px; padding-right: 40px; border: 1px solid var(--medium-gray); border-radius: 30px; font-size: 14px; width: 200px; transition: all 0.3s ease; }
+        .search-input:focus { width: 250px; outline: none; border-color: var(--dark-gray); }
+        .search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; color: var(--dark-gray); font-size: 16px; }
+        .profile-icon, .cart-icon { position: relative; color: var(--charcoal); font-size: 20px; transition: color 0.3s ease; }
+        .profile-icon:hover, .cart-icon:hover { color: var(--black); }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, var(--dark-gray), var(--black)); color: var(--white); font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        /* User Menu */
+        .user-menu { position: relative; }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); border-radius: 5px; padding: 10px 0; min-width: 150px; display: none; z-index: 100; }
+        .user-menu.active .user-dropdown { display: block; }
+        .user-dropdown-item { display: block; padding: 8px 15px; font-size: 14px; color: var(--charcoal); transition: all 0.3s ease; }
+        .user-dropdown-item:hover { background-color: var(--light-gray); color: var(--black); }
+        
+        /* Navigation Sidebar */
+        .nav-sidebar { position: fixed; top: 0; right: 0; width: 300px; height: 100vh; background-color: var(--white); box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); z-index: 1000; padding: 20px; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+        .nav-sidebar.active { transform: translateX(0); }
+        .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); }
+        .nav-close { background: none; font-size: 24px; color: var(--charcoal); }
+        .nav-container { display: flex; flex-direction: column; height: 100%; }
+        .nav-wrapper { flex: 1; overflow-y: auto; margin-bottom: 20px; }
+        .nav-menu { list-style: none; }
+        .nav-item { margin: 10px 0; }
+        .nav-link { font-weight: 500; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 15px; position: relative; display: flex; justify-content: space-between; align-items: center; color: var(--charcoal); border-radius: 5px; transition: all 0.3s ease; }
+        .nav-link:hover { background-color: var(--light-gray); color: var(--black); }
+        .nav-icons { display: flex; flex-direction: column; gap: 15px; padding-top: 20px; border-top: 1px solid var(--light-gray); }
+        .icon-btn { display: flex; align-items: center; background: none; font-size: 16px; padding: 12px 15px; color: var(--charcoal); transition: all 0.3s ease; border-radius: 5px; text-align: left; }
+        .icon-btn:hover { background-color: var(--light-gray); color: var(--black); }
+        .icon-btn i { margin-right: 10px; width: 20px; text-align: center; }
+        .hamburger { background: none; font-size: 24px; color: var(--charcoal); display: flex; align-items: center; justify-content: center; }
+        
+        /* Overlay */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        /* Authentication Modal */
+        .auth-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center; z-index: 1005; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .auth-modal.active { opacity: 1; visibility: visible; }
+        .auth-content { background-color: var(--white); width: 90%; max-width: 450px; border-radius: 5px; position: relative; padding: 30px; }
+        .auth-close { position: absolute; top: 15px; right: 15px; background: none; font-size: 24px; color: var(--charcoal); }
+        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 1px solid var(--light-gray); }
+        .auth-tab { flex: 1; text-align: center; padding: 12px; background: none; font-weight: 500; color: var(--dark-gray); border-bottom: 2px solid transparent; }
+        .auth-tab.active { color: var(--black); border-bottom-color: var(--black); }
+        .auth-form { display: flex; flex-direction: column; gap: 15px; display: none; }
+        .auth-form.active { display: flex; }
+        .auth-input { padding: 12px 15px; border: 1px solid var(--medium-gray); border-radius: 2px; font-family: 'Montserrat', sans-serif; }
+        .auth-input:focus { outline: none; border-color: var(--dark-gray); }
+        .auth-btn { padding: 12px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-top: 10px; }
+        .auth-btn:hover { background-color: var(--charcoal); }
+        .auth-error { color: var(--error); font-size: 14px; margin-top: 5px; display: none; }
+        .auth-error.active { display: block; }
+        .auth-success { color: var(--success); font-size: 14px; margin-top: 5px; display: none; }
+        .auth-success.active { display: block; }
+        .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; }
+        .auth-switch-btn { background: none; color: var(--dark-gray); text-decoration: underline; margin-left: 5px; }
+        
+        /* About Hero Section */
+        .about-hero { height: 70vh; background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+        .about-hero-content { max-width: 800px; padding: 0 20px; }
+        .about-hero-title { font-size: 4rem; margin-bottom: 1.5rem; letter-spacing: 2px; }
+        .about-hero-subtitle { font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 400; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+        .btn:hover { background-color: var(--charcoal); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .btn-light { background-color: transparent; border: 1px solid var(--white); color: var(--white); }
+        .btn-light:hover { background-color: var(--white); color: var(--black); }
+        
+        /* Section Styling */
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; position: relative; color: var(--charcoal); }
+        .section-title:after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: var(--black); }
+        
+        /* About Content */
+        .about-content { padding: 80px 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+        .about-text { padding-right: 40px; }
+        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; color: var(--charcoal); }
+        .about-text p { margin-bottom: 20px; color: var(--dark-gray); line-height: 1.7; }
+        .about-image { position: relative; overflow: hidden; border-radius: 5px; }
+        .about-image img { width: 100%; height: auto; transition: transform 0.5s ease; }
+        .about-image:hover img { transform: scale(1.05); }
+        
+        /* Values Section */
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .value-card { text-align: center; padding: 40px 20px; background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; border-radius: 5px; }
+        .value-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+        .value-icon { font-size: 40px; margin-bottom: 20px; color: var(--charcoal); }
+        .value-title { font-size: 1.5rem; margin-bottom: 15px; color: var(--charcoal); }
+        .value-description { color: var(--dark-gray); line-height: 1.6; }
+        
+        /* Team Section */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 40px; }
+        .team-member { text-align: center; }
+        .team-image { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 3px solid var(--light-gray); }
+        .team-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .team-member:hover .team-image img { transform: scale(1.1); }
+        .team-name { font-size: 1.3rem; margin-bottom: 5px; color: var(--charcoal); }
+        .team-role { color: var(--dark-gray); font-style: italic; margin-bottom: 15px; }
+        .team-bio { color: var(--dark-gray); line-height: 1.6; }
+        
+        /* Timeline Section */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline:before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background-color: var(--light-gray); transform: translateX(-50%); }
+        .timeline-item { position: relative; margin-bottom: 50px; }
+        .timeline-content { position: relative; width: 45%; padding: 20px; background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); border-radius: 5px; }
+        .timeline-item:nth-child(odd) .timeline-content { left: 0; }
+        .timeline-item:nth-child(even) .timeline-content { left: 55%; }
+        .timeline-year { position: absolute; top: 20px; width: 80px; height: 80px; background-color: var(--black); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; }
+        .timeline-item:nth-child(odd) .timeline-year { right: -40px; }
+        .timeline-item:nth-child(even) .timeline-year { left: -40px; }
+        .timeline-title { font-size: 1.3rem; margin-bottom: 10px; color: var(--charcoal); }
+        .timeline-description { color: var(--dark-gray); line-height: 1.6; }
+        
+        /* CTA Section */
+        .cta-section { background-color: var(--black); color: var(--white); padding: 100px 0; text-align: center; }
+        .cta-title { font-size: 2.5rem; margin-bottom: 20px; color: var(--white); }
+        .cta-text { max-width: 600px; margin: 0 auto 40px; opacity: 0.9; }
+        
+        /* Footer */
+        footer { background-color: var(--black); color: var(--white); padding: 60px 0 30px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-col h4:after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background-color: var(--dark-gray); }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { opacity: 0.8; }
+        .footer-links a:hover { opacity: 1; color: var(--medium-gray); }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: rgba(255, 255, 255, 0.1); border-radius: 50%; }
+        .social-links a:hover { background-color: var(--dark-gray); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; opacity: 0.7; }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .about-hero-title { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .search-container { display: none; }
+            .logo-text { font-size: 24px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-text { padding-right: 0; }
+            .timeline:before { left: 30px; }
+            .timeline-content { width: calc(100% - 80px); left: 80px !important; }
+            .timeline-year { left: -40px !important; right: auto !important; }
+            .top-bar-container { flex-direction: column; gap: 5px; }
+            .cta-title { font-size: 2rem; }
+            .user-dropdown { right: -20px; }
+        }
+        
+        @media (max-width: 576px) {
+            .about-hero-title { font-size: 2rem; }
+            .section { padding: 50px 0; }
+            .about-content { padding: 50px 0; }
+            .footer-container { grid-template-columns: 1fr; }
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-text">FREE SHIPPING ON ALL ORDERS OVER $200</div>
+            <div class="top-bar-text" style="opacity:.8; font-size:11px;">Flagship Boutique — Paris</div>
+        </div>
+    </div>
+    
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="logo">
+            <div class="logo-img">
+                <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="MANTARO Logo">
+            </div>
+            <div class="logo-text">MANTARO</div>
+        </div>
+        
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- User Menu - Changes based on auth state -->
+            <div class="user-menu" id="userMenu">
+                <a href="#" class="profile-icon" id="profileIcon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" class="user-dropdown-item" id="authSignIn">Sign In</a>
+                    <a href="#" class="user-dropdown-item" id="authSignUp">Sign Up</a>
+                    <a href="#" class="user-dropdown-item" id="userOrders" style="display: none;">My Orders</a>
+                    <a href="#" class="user-dropdown-item" id="authSignOut" style="display: none;">Sign Out</a>
+                </div>
+            </div>
+            
+            <a href="#" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </a>
+            
+            <button class="hamburger" id="navHamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Overlay -->
+    <div class="overlay" id="pageOverlay"></div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <button class="auth-close" id="authClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="signin">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form class="auth-form active" id="signInForm" data-form="signin">
+                <input type="email" class="auth-input" id="signInEmail" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signInPassword" placeholder="Password" required>
+                <div class="auth-error" id="signInError"></div>
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signUpForm" data-form="signup">
+                <input type="text" class="auth-input" id="signUpName" placeholder="Full Name" required>
+                <input type="email" class="auth-input" id="signUpEmail" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signUpPassword" placeholder="Password" required>
+                <input type="password" class="auth-input" id="signUpConfirmPassword" placeholder="Confirm Password" required>
+                <div class="auth-error" id="signUpError"></div>
+                <div class="auth-success" id="signUpSuccess"></div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            
+            <div class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button class="auth-switch-btn" id="authSwitchBtn">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <div class="nav-sidebar" id="navSidebar">
+        <div class="nav-header">
+            <h3>Menu</h3>
+            <button class="nav-close" id="navClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-wrapper">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+                    <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-icons" id="navIcons">
+                <!-- Content will be populated dynamically based on auth state -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- About Hero Section -->
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <h1 class="about-hero-title">Our Story</h1>
+                <p class="about-hero-subtitle">A legacy of luxury, craftsmanship, and timeless elegance</p>
+                <a href="#our-story" class="btn btn-light">Discover Our Journey</a>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="about-content" id="our-story">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Defining Luxury Since 1985</h2>
+                        <p>MANTARO was born from a vision to redefine luxury fashion through exceptional craftsmanship and timeless design. Founded in Florence, Italy, by visionary designer Giovanni Mantaro, our house has grown from a small atelier into an internationally recognized symbol of elegance and sophistication.</p>
+                        <p>Our journey began with a commitment to creating garments that transcend trends and become future heirlooms. Each piece is thoughtfully designed and meticulously crafted by skilled artisans who share our passion for excellence.</p>
+                        <p>Today, MANTARO continues to honor its heritage while embracing innovation, creating collections that speak to the modern individual who values quality, artistry, and sustainable luxury.</p>
+                        <a href="shop.html" class="btn">Explore Our Collections</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="MANTARO Atelier">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values Section -->
+        <section class="section" style="background-color: var(--light-gray);">
+            <div class="container">
+                <h2 class="section-title">Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="value-title">Craftsmanship</h3>
+                        <p class="value-description">Every MANTARO piece is meticulously crafted by skilled artisans who have perfected their craft over generations. We believe in the beauty of handmade details and the soul that goes into creating each garment.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="value-title">Sustainability</h3>
+                        <p class="value-description">We are committed to responsible luxury, using ethically sourced materials and implementing sustainable practices throughout our supply chain to minimize our environmental impact.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="value-title">Timeless Design</h3>
+                        <p class="value-description">Our designs transcend seasonal trends, focusing on silhouettes and details that remain relevant and beautiful for years to come. We create pieces meant to be cherished and passed down.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="value-title">Community</h3>
+                        <p class="value-description">We value the relationships we've built with our customers, artisans, and partners. Our community is at the heart of everything we do, inspiring us to continually evolve and improve.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Timeline Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1985</div>
+                            <h3 class="timeline-title">The Beginning</h3>
+                            <p class="timeline-description">Giovanni Mantaro establishes a small atelier in Florence, Italy, with a vision to create luxury garments that combine traditional craftsmanship with modern design sensibilities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1992</div>
+                            <h3 class="timeline-title">First Recognition</h3>
+                            <p class="timeline-description">A MANTARO coat is featured in a major fashion publication, bringing international attention to the brand and establishing it as a rising force in luxury fashion.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1998</div>
+                            <h3 class="timeline-title">Milan Flagship</h3>
+                            <p class="timeline-description">Opening of the first MANTARO flagship store in Milan, marking the brand's expansion beyond its Florentine origins while maintaining its commitment to artisanal production.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2005</div>
+                            <h3 class="timeline-title">Sustainability Initiative</h3>
+                            <p class="timeline-description">MANTARO launches its sustainability program, implementing ethical sourcing practices and committing to traceable, responsible materials throughout its collections.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2015</div>
+                            <h3 class="timeline-title">New Generation</h3>
+                            <p class="timeline-description">Giovanni's daughter Elena takes over as Creative Director, bringing fresh perspectives while honoring the brand's heritage and commitment to quality.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title">Global Presence</h3>
+                            <p class="timeline-description">With flagship stores in Paris, New York, Tokyo, and Milan, MANTARO continues to expand globally while remaining true to its artisanal roots and sustainable values.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Team Section -->
+        <section class="section" style="background-color: var(--light-gray);">
+            <div class="container">
+                <h2 class="section-title">Our Leadership</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=387&q=80" alt="Giovanni Mantaro">
+                        </div>
+                        <h3 class="team-name">Giovanni Mantaro</h3>
+                        <p class="team-role">Founder & Chairman</p>
+                        <p class="team-bio">With over 40 years of experience in luxury fashion, Giovanni's vision and dedication to craftsmanship continue to guide the MANTARO philosophy.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=461&q=80" alt="Elena Mantaro">
+                        </div>
+                        <h3 class="team-name">Elena Mantaro</h3>
+                        <p class="team-role">Creative Director</p>
+                        <p class="team-bio">Elena brings contemporary vision to MANTARO while honoring the brand's heritage. Her innovative designs have expanded MANTARO's global appeal.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Marco Rossi">
+                        </div>
+                        <h3 class="team-name">Marco Rossi</h3>
+                        <p class="team-role">Head of Sustainability</p>
+                        <p class="team-bio">Marco leads MANTARO's commitment to ethical and sustainable practices, ensuring our materials and processes meet the highest standards of responsibility.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=388&q=80" alt="Sophie Laurent">
+                        </div>
+                        <h3 class="team-name">Sophie Laurent</h3>
+                        <p class="team-role">Head Artisan</p>
+                        <p class="team-bio">With 25 years of experience, Sophie oversees our atelier in Florence, ensuring every MANTARO piece meets our exacting standards of craftsmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="cta-title">Experience MANTARO</h2>
+                <p class="cta-text">Discover our collections and become part of the MANTARO story. Explore timeless pieces crafted with passion and precision.</p>
+                <a href="shop.html" class="btn">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h4>MANTARO</h4>
+                        <p>Luxury fashion apparel designed for the modern individual who appreciates quality, artisanal craft, and timeless style.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Men's Collection</a></li>
+                            <li><a href="#">Women's Collection</a></li>
+                            <li><a href="#">Kids' Collection</a></li>
+                            <li><a href="#">Accessories</a></li>
+                            <li><a href="#">Footwear</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Paris</li>
+                            <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                            <li><i class="fas fa-envelope"></i> info@mantaro.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 MANTARO. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://your-project.supabase.co'; // Replace with your Supabase URL
+        const SUPABASE_ANON_KEY = 'your-anon-key'; // Replace with your Supabase anon key
+        
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Global Variables
+        let currentUser = null;
+
+        // DOM Elements
+        const hamburger = document.getElementById('navHamburger');
+        const navSidebar = document.getElementById('navSidebar');
+        const navClose = document.getElementById('navClose');
+        const overlay = document.getElementById('pageOverlay');
+
+        // Auth DOM Elements
+        const authModal = document.getElementById('authModal');
+        const authClose = document.getElementById('authClose');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const signinForm = document.getElementById('signInForm');
+        const signupForm = document.getElementById('signUpForm');
+        const signinError = document.getElementById('signInError');
+        const signupError = document.getElementById('signUpError');
+        const signupSuccess = document.getElementById('signUpSuccess');
+        const authSwitchBtn = document.getElementById('authSwitchBtn');
+        const authSwitchText = document.getElementById('authSwitchText');
+        const profileIcon = document.getElementById('profileIcon');
+        const userMenu = document.getElementById('userMenu');
+        const userDropdown = document.getElementById('userDropdown');
+        const authSignin = document.getElementById('authSignIn');
+        const authSignup = document.getElementById('authSignUp');
+        const userOrders = document.getElementById('userOrders');
+        const authSignout = document.getElementById('authSignOut');
+        const navIcons = document.getElementById('navIcons');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            initAuth();
+        });
+
+        // Initialize Authentication
+        async function initAuth() {
+            // Check for existing session
+            const { data, error } = await supabase.auth.getSession();
+            if (data.session) {
+                currentUser = data.session.user;
+                updateAuthUI();
+            }
+            
+            // Listen for auth state changes
+            supabase.auth.onAuthStateChange((event, session) => {
+                if (event === 'SIGNED_IN' && session) {
+                    currentUser = session.user;
+                    updateAuthUI();
+                    closeAuthModal();
+                } else if (event === 'SIGNED_OUT') {
+                    currentUser = null;
+                    updateAuthUI();
+                }
+            });
+        }
+
+        // Update Authentication UI
+        function updateAuthUI() {
+            if (currentUser) {
+                // User is logged in
+                authSignin.style.display = 'none';
+                authSignup.style.display = 'none';
+                userOrders.style.display = 'block';
+                authSignout.style.display = 'block';
+                
+                // Update profile icon to show user is logged in
+                profileIcon.innerHTML = '<i class="fas fa-user-check"></i>';
+                
+                // Update navigation sidebar
+                updateNavSidebar();
+            } else {
+                // User is not logged in
+                authSignin.style.display = 'block';
+                authSignup.style.display = 'block';
+                userOrders.style.display = 'none';
+                authSignout.style.display = 'none';
+                
+                // Reset profile icon
+                profileIcon.innerHTML = '<i class="fas fa-user"></i>';
+                
+                // Update navigation sidebar
+                updateNavSidebar();
+            }
+        }
+
+        // Update Navigation Sidebar
+        function updateNavSidebar() {
+            if (currentUser) {
+                // User is logged in - show profile options
+                navIcons.innerHTML = `
+                    <button class="icon-btn" aria-label="profile">
+                        <i class="fas fa-user-check"></i> My Account
+                    </button>
+                    <button class="icon-btn" aria-label="orders">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </button>
+                    <button class="icon-btn" id="sidebarLogoutButton" aria-label="logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                `;
+                
+                // Add logout event listener for sidebar
+                document.getElementById('sidebarLogoutButton').addEventListener('click', () => {
+                    handleSignOut();
+                    closeNav();
+                });
+            } else {
+                // User is not logged in - show auth options
+                navIcons.innerHTML = `
+                    <button class="icon-btn" id="sidebarLoginButton" aria-label="login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="icon-btn" id="sidebarSignupButton" aria-label="sign up">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                `;
+                
+                // Add event listeners for auth buttons in sidebar
+                document.getElementById('sidebarLoginButton').addEventListener('click', () => {
+                    openAuthModal();
+                    closeNav();
+                });
+                
+                document.getElementById('sidebarSignupButton').addEventListener('click', () => {
+                    openAuthModal();
+                    switchAuthTab('signup');
+                    closeNav();
+                });
+            }
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Navigation
+            hamburger.addEventListener('click', openNav);
+            navClose.addEventListener('click', closeNav);
+            overlay.addEventListener('click', function() {
+                closeNav();
+                closeAuthModal();
+            });
+            
+            // Authentication
+            authClose.addEventListener('click', closeAuthModal);
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Auth forms
+            signinForm.addEventListener('submit', handleSignIn);
+            signupForm.addEventListener('submit', handleSignUp);
+            
+            // Auth switch
+            authSwitchBtn.addEventListener('click', function() {
+                const currentTab = document.querySelector('.auth-tab.active').getAttribute('data-tab');
+                if (currentTab === 'signin') {
+                    switchAuthTab('signup');
+                } else {
+                    switchAuthTab('signin');
+                }
+            });
+            
+            // User menu
+            profileIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                userMenu.classList.toggle('active');
+            });
+            
+            // User dropdown items
+            authSignin.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signin');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signup');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignout.addEventListener('click', function(e) {
+                e.preventDefault();
+                handleSignOut();
+                userMenu.classList.remove('active');
+            });
+            
+            userOrders.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Order history feature coming soon!');
+                userMenu.classList.remove('active');
+            });
+        }
+
+        // Authentication Functions
+        function openAuthModal() {
+            authModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetAuthForms();
+        }
+
+        function switchAuthTab(tabName) {
+            // Update active tab
+            authTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update active form
+            authForms.forEach(form => {
+                form.classList.remove('active');
+                if (form.getAttribute('data-form') === tabName) {
+                    form.classList.add('active');
+                }
+            });
+            
+            // Update switch text and button
+            if (tabName === 'signin') {
+                authSwitchText.textContent = "Don't have an account?";
+                authSwitchBtn.textContent = "Sign Up";
+            } else {
+                authSwitchText.textContent = "Already have an account?";
+                authSwitchBtn.textContent = "Sign In";
+            }
+            
+            resetAuthForms();
+        }
+
+        function resetAuthForms() {
+            // Clear form inputs
+            document.getElementById('signInEmail').value = '';
+            document.getElementById('signInPassword').value = '';
+            document.getElementById('signUpName').value = '';
+            document.getElementById('signUpEmail').value = '';
+            document.getElementById('signUpPassword').value = '';
+            document.getElementById('signUpConfirmPassword').value = '';
+            
+            // Clear error messages
+            signinError.textContent = '';
+            signinError.classList.remove('active');
+            signupError.textContent = '';
+            signupError.classList.remove('active');
+            signupSuccess.textContent = '';
+            signupSuccess.classList.remove('active');
+        }
+
+        async function handleSignIn(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signInEmail').value;
+            const password = document.getElementById('signInPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                signinError.textContent = 'Please fill in all fields';
+                signinError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+                
+                if (error) {
+                    signinError.textContent = error.message;
+                    signinError.classList.add('active');
+                }
+            } catch (error) {
+                signinError.textContent = 'An unexpected error occurred';
+                signinError.classList.add('active');
+            }
+        }
+
+        async function handleSignUp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signUpName').value;
+            const email = document.getElementById('signUpEmail').value;
+            const password = document.getElementById('signUpPassword').value;
+            const confirmPassword = document.getElementById('signUpConfirmPassword').value;
+            
+            // Basic validation
+            if (!name || !email || !password || !confirmPassword) {
+                signupError.textContent = 'Please fill in all fields';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                signupError.textContent = 'Passwords do not match';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password.length < 6) {
+                signupError.textContent = 'Password must be at least 6 characters';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: name
+                        }
+                    }
+                });
+                
+                if (error) {
+                    signupError.textContent = error.message;
+                    signupError.classList.add('active');
+                } else {
+                    signupSuccess.textContent = 'Registration successful! Please check your email to confirm your account.';
+                    signupSuccess.classList.add('active');
+                    signupError.classList.remove('active');
+                    
+                    // Clear form
+                    document.getElementById('signUpName').value = '';
+                    document.getElementById('signUpEmail').value = '';
+                    document.getElementById('signUpPassword').value = '';
+                    document.getElementById('signUpConfirmPassword').value = '';
+                }
+            } catch (error) {
+                signupError.textContent = 'An unexpected error occurred';
+                signupError.classList.add('active');
+            }
+        }
+
+        async function handleSignOut() {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+                console.error('Error signing out:', error);
+            }
+        }
+
+        // Navigation
+        function openNav() {
+            navSidebar.classList.add('active');
+            navSidebar.setAttribute('aria-hidden', 'false');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            overlay.focus();
+        }
+
+        function closeNav() {
+            navSidebar.classList.remove('active');
+            navSidebar.setAttribute('aria-hidden', 'true');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

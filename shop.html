@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><img src="WhatsApp_Image_2025-08-27_at_23.44.07_3a4ea33e-removebg-preview.png" alt="">Shop | MANTARO Luxury Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --white: #ffffff; --black: #000000; --dark-bg: #0a0a0a; --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0; --dark-gray: #616161; --charcoal: #333333;
+            --accent: #7a7a7a; --accent-light: #9e9e9e; --accent-dark: #555555;
+        }
+        body { font-family: 'Montserrat', sans-serif; color: var(--black); background-color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; font-weight: 600; margin-bottom: 1rem; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        button { cursor: pointer; border: none; outline: none; font-family: 'Montserrat', sans-serif; transition: all 0.3s ease; }
+        img { max-width: 100%; height: auto; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Top Bar */
+        .top-bar { background-color: var(--black); color: var(--white); padding: 8px 0; font-size: 12px; }
+        .top-bar-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Main Header */
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--white); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); position: relative; z-index: 999; }
+        .logo { display: flex; align-items: center; }
+        .logo-img { height: 40px; display: flex; align-items: center; }
+        .logo-img img { height: 100%; width: auto; filter: grayscale(100%) contrast(200%); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--black); letter-spacing: 1.5px; margin-left: 8px; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .search-container { position: relative; }
+        .search-input { padding: 10px 15px; padding-right: 40px; border: 1px solid var(--medium-gray); border-radius: 30px; font-size: 14px; width: 200px; transition: all 0.3s ease; }
+        .search-input:focus { width: 250px; outline: none; border-color: var(--dark-gray); }
+        .search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; color: var(--dark-gray); font-size: 16px; }
+        .profile-icon, .cart-icon { position: relative; color: var(--charcoal); font-size: 20px; transition: color 0.3s ease; }
+        .profile-icon:hover, .cart-icon:hover { color: var(--black); }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, var(--dark-gray), var(--black)); color: var(--white); font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        /* Header & Navigation - UPDATED FOR RIGHT SIDEBAR */
+        .nav-sidebar { position: fixed; top: 0; right: 0; width: 300px; height: 100vh; background-color: var(--white); box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); z-index: 1000; padding: 20px; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+        .nav-sidebar.active { transform: translateX(0); }
+        .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); }
+        .nav-close { background: none; font-size: 24px; color: var(--charcoal); }
+        .nav-container { display: flex; flex-direction: column; height: 100%; }
+        .nav-wrapper { flex: 1; overflow-y: auto; margin-bottom: 20px; }
+        .nav-menu { list-style: none; }
+        .nav-item { margin: 10px 0; }
+        .nav-link { font-weight: 500; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 15px; position: relative; display: flex; justify-content: space-between; align-items: center; color: var(--charcoal); border-radius: 5px; transition: all 0.3s ease; }
+        .nav-link:hover { background-color: var(--light-gray); color: var(--black); }
+        .nav-icons { display: flex; flex-direction: column; gap: 15px; padding-top: 20px; border-top: 1px solid var(--light-gray); }
+        .icon-btn { display: flex; align-items: center; background: none; font-size: 16px; padding: 12px 15px; color: var(--charcoal); transition: all 0.3s ease; border-radius: 5px; text-align: left; }
+        .icon-btn:hover { background-color: var(--light-gray); color: var(--black); }
+        .icon-btn i { margin-right: 10px; width: 20px; text-align: center; }
+        .hamburger { background: none; font-size: 24px; color: var(--charcoal); display: flex; align-items: center; justify-content: center; }
+        
+        /* Overlay for when menu is open */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        /* Main Content */
+        .main-content { transition: margin-right 0.3s ease; }
+        
+        /* Shop Page Specific Styles */
+        .shop-hero { height: 60vh; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); margin-bottom: 40px; }
+        .shop-hero-content { max-width: 800px; padding: 0 20px; }
+        .shop-hero-title { font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: 2px; }
+        .shop-hero-subtitle { font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 400; }
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+        .btn:hover { background-color: var(--charcoal); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .shop-container { display: flex; gap: 30px; padding: 0 20px 60px; max-width: 1200px; margin: 0 auto; }
+        .filters-sidebar { width: 280px; flex-shrink: 0; background-color: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); height: fit-content; position: sticky; top: 20px; }
+        .filter-section { margin-bottom: 30px; border-bottom: 1px solid var(--light-gray); padding-bottom: 20px; }
+        .filter-title { font-size: 18px; margin-bottom: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .filter-content { display: block; }
+        .filter-options { list-style: none; }
+        .filter-option { margin-bottom: 10px; display: flex; align-items: center; }
+        .filter-checkbox { margin-right: 10px; width: 18px; height: 18px; }
+        .filter-label { font-size: 14px; cursor: pointer; }
+        .price-range { display: flex; flex-direction: column; gap: 10px; }
+        .price-inputs { display: flex; justify-content: space-between; gap: 10px; }
+        .price-input { width: 100%; padding: 8px; border: 1px solid var(--medium-gray); border-radius: 3px; font-size: 14px; }
+        .price-slider { width: 100%; margin: 10px 0; }
+        .filter-btn { display: block; width: 100%; padding: 12px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-top: 20px; }
+        .filter-btn:hover { background-color: var(--charcoal); }
+        .clear-filters { display: block; text-align: center; margin-top: 10px; font-size: 14px; color: var(--dark-gray); text-decoration: underline; }
+        .products-section { flex: 1; }
+        .shop-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); flex-wrap: wrap; gap: 15px; }
+        .results-count { font-size: 14px; color: var(--dark-gray); }
+        .sort-options { display: flex; align-items: center; gap: 10px; }
+        .sort-label { font-size: 14px; color: var(--dark-gray); }
+        .sort-select { padding: 8px 12px; border: 1px solid var(--medium-gray); border-radius: 3px; font-size: 14px; background-color: var(--white); }
+        .view-options { display: flex; gap: 10px; }
+        .view-btn { background: none; color: var(--dark-gray); font-size: 18px; padding: 5px; }
+        .view-btn.active { color: var(--black); }
+        .mobile-filters-toggle { display: none; padding: 10px 15px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-bottom: 20px; width: 100%; }
+        
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .products-grid.list-view { grid-template-columns: 1fr; }
+        .product-card { background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transition: all 0.3s ease; position: relative; overflow: hidden; border: 1px solid var(--light-gray); }
+        .product-card.list-view { display: flex; height: 200px; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
+        .product-img { height: 300px; overflow: hidden; position: relative; }
+        .product-card.list-view .product-img { height: 100%; width: 200px; flex-shrink: 0; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: grayscale(20%); }
+        .product-card:hover .product-img img { transform: scale(1.1); }
+        .product-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.2); display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s ease; }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .product-info { padding: 20px; text-align: center; }
+        .product-card.list-view .product-info { text-align: left; padding: 20px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+        .product-title { font-size: 18px; margin-bottom: 10px; color: var(--charcoal); }
+        .product-price { font-weight: 500; color: var(--dark-gray); }
+        .product-description { margin-top: 10px; font-size: 14px; color: var(--dark-gray); display: none; }
+        .product-card.list-view .product-description { display: block; }
+        .pagination { display: flex; justify-content: center; margin-top: 50px; gap: 10px; flex-wrap: wrap; }
+        .page-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--medium-gray); background-color: var(--white); color: var(--charcoal); font-size: 14px; transition: all 0.3s ease; }
+        .page-btn:hover, .page-btn.active { background-color: var(--black); color: var(--white); border-color: var(--black); }
+        .page-btn.prev, .page-btn.next { width: auto; padding: 0 15px; }
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .page-btn:disabled:hover { background-color: var(--white); color: var(--charcoal); border-color: var(--medium-gray); }
+        
+        /* Newsletter */
+        .newsletter { background-color: var(--black); color: var(--white); padding: 60px 0; text-align: center; }
+        .newsletter-title { font-size: 2rem; margin-bottom: 1.5rem; color: var(--white); }
+        .newsletter-text { max-width: 600px; margin: 0 auto 2rem; opacity: 0.8; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; }
+        .newsletter-input { flex: 1; padding: 12px 20px; border: none; outline: none; font-family: 'Montserrat', sans-serif; }
+        .newsletter-btn { background-color: var(--dark-gray); color: var(--white); padding: 0 25px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .newsletter-btn:hover { background-color: var(--charcoal); }
+        
+        /* Footer */
+        footer { background-color: var(--black); color: var(--white); padding: 60px 0 30px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-col h4:after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background-color: var(--dark-gray); }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { opacity: 0.8; }
+        .footer-links a:hover { opacity: 1; color: var(--medium-gray); }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: rgba(255, 255, 255, 0.1); border-radius: 50%; }
+        .social-links a:hover { background-color: var(--dark-gray); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; opacity: 0.7; }
+        
+        /* Cart Sidebar */
+        .cart-sidebar { position: fixed; top: 0; right: 0; width: 380px; height: 100vh; background-color: var(--white); box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); z-index: 1002; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.4s ease; }
+        .cart-sidebar.active { transform: translateX(0); }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--light-gray); }
+        .cart-header h3 { margin: 0; font-size: 1.5rem; color: var(--charcoal); }
+        .cart-close { background: none; font-size: 20px; color: var(--charcoal); }
+        .cart-body { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-item { display: flex; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--light-gray); }
+        .cart-item-img { width: 100px; height: 120px; margin-right: 15px; }
+        .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-size: 16px; margin-bottom: 5px; font-weight: 500; color: var(--charcoal); }
+        .cart-item-sample { font-size: 13px; color: var(--dark-gray); margin-bottom: 10px; }
+        .cart-item-price { font-weight: 500; margin-bottom: 10px; color: var(--charcoal); }
+        .cart-item-actions { display: flex; align-items: center; justify-content: space-between; }
+        .cart-item-quantity { display: flex; align-items: center; border: 1px solid var(--medium-gray); border-radius: 2px; }
+        .cart-quantity-btn { background: none; width: 30px; height: 30px; font-size: 14px; display: flex; align-items: center; justify-content: center; color: var(--charcoal); }
+        .cart-quantity-input { width: 40px; height: 30px; border: none; border-left: 1px solid var(--medium-gray); border-right: 1px solid var(--medium-gray); text-align: center; font-family: 'Montserrat', sans-serif; font-size: 14px; }
+        .remove-item { background: none; color: var(--dark-gray); font-size: 13px; text-decoration: underline; }
+        .empty-cart-message { text-align: center; padding: 40px 0; color: var(--dark-gray); }
+        .empty-cart-message i { font-size: 50px; margin-bottom: 15px; opacity: 0.5; }
+        .empty-cart-message p { margin-bottom: 20px; }
+        .cart-footer { padding: 20px; border-top: 1px solid var(--light-gray); }
+        .cart-subtotal { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 500; color: var(--charcoal); }
+        .shipping-note { font-size: 12px; color: var(--dark-gray); margin-bottom: 20px; text-align: center; }
+        .checkout-btn { width: 100%; padding: 15px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-bottom: 15px; }
+        .checkout-btn:hover { background-color: var(--charcoal); }
+        .continue-shopping { text-align: center; display: block; color: var(--dark-gray); text-decoration: underline; }
+        
+        /* Checkout Modal */
+        .checkout-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center; z-index: 1003; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .checkout-modal.active { opacity: 1; visibility: visible; }
+        .checkout-content { background-color: var(--white); width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; border-radius: 5px; position: relative; }
+        .checkout-close { position: absolute; top: 15px; right: 15px; background: none; font-size: 24px; color: var(--charcoal); z-index: 10; }
+        .checkout-header { padding: 30px 30px 20px; border-bottom: 1px solid var(--light-gray); }
+        .checkout-title { font-size: 24px; margin-bottom: 10px; color: var(--charcoal); }
+        .checkout-steps { display: flex; margin-top: 20px; }
+        .checkout-step { flex: 1; text-align: center; padding: 10px 0; font-size: 14px; position: relative; }
+        .checkout-step.active { font-weight: 600; color: var(--black); }
+        .checkout-step:not(:last-child):after { content: ''; position: absolute; top: 50%; right: 0; width: 100%; height: 1px; background-color: var(--medium-gray); z-index: -1; }
+        .checkout-step-number { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background-color: var(--medium-gray); color: var(--white); border-radius: 50%; margin-right: 8px; font-size: 12px; }
+        .checkout-step.active .checkout-step-number { background-color: var(--black); }
+        .checkout-body { padding: 30px; }
+        .checkout-section { margin-bottom: 30px; }
+        .checkout-section-title { font-size: 18px; margin-bottom: 15px; color: var(--charcoal); }
+        .checkout-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-label { font-weight: 500; font-size: 14px; color: var(--charcoal); }
+        .form-input { padding: 12px 15px; border: 1px solid var(--medium-gray); border-radius: 2px; font-family: 'Montserrat', sans-serif; }
+        .form-input:focus { outline: none; border-color: var(--dark-gray); }
+        .checkout-summary { background-color: var(--light-gray); padding: 20px; border-radius: 5px; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--medium-gray); font-weight: 600; font-size: 18px; }
+        .checkout-actions { display: flex; justify-content: space-between; margin-top: 30px; }
+        .back-btn { padding: 12px 25px; background-color: var(--light-gray); color: var(--charcoal); font-weight: 500; border-radius: 2px; }
+        .next-btn { padding: 12px 25px; background-color: var(--black); color: var(--white); font-weight: 500; border-radius: 2px; }
+        .next-btn:hover { background-color: var(--charcoal); }
+        .success-message { text-align: center; padding: 40px 0; }
+        .success-icon { font-size: 60px; color: #2e7d32; margin-bottom: 20px; }
+        
+        /* Mobile Filter Overlay */
+        .mobile-filter-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1001; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .mobile-filter-overlay.active { opacity: 1; visibility: visible; }
+        .mobile-filters-container { position: fixed; top: 0; left: 0; width: 85%; max-width: 320px; height: 100%; background-color: var(--white); z-index: 1002; transform: translateX(-100%); transition: transform 0.3s ease; overflow-y: auto; padding: 20px; }
+        .mobile-filters-container.active { transform: translateX(0); }
+        .mobile-filter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--light-gray); }
+        .mobile-filter-close { background: none; font-size: 20px; color: var(--charcoal); }
+        
+        /* Quick View Modal - UPDATED FOR BETTER IMAGE DISPLAY */
+        .quick-view-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center; z-index: 1004; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .quick-view-modal.active { opacity: 1; visibility: visible; }
+        .quick-view-content { background-color: var(--white); width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; border-radius: 5px; position: relative; display: flex; flex-direction: column; }
+        .quick-view-close { position: absolute; top: 15px; right: 15px; background: none; font-size: 24px; color: var(--charcoal); z-index: 10; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background-color: rgba(255, 255, 255, 0.8); }
+        .quick-view-body { display: flex; flex-direction: column; padding: 30px; }
+        .quick-view-product { display: flex; gap: 30px; }
+        .quick-view-images { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+        .quick-view-main-image { width: 100%; height: 400px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: #f9f9f9; }
+        .quick-view-main-image img { width: 100%; height: 100%; object-fit: contain; max-width: 100%; max-height: 100%; }
+        .quick-view-thumbnails { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; justify-content: center; }
+        .quick-view-thumbnail { width: 80px; height: 80px; cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: #f5f5f5; }
+        .quick-view-thumbnail.active { border-color: var(--black); }
+        .quick-view-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+        .quick-view-details { flex: 1; display: flex; flex-direction: column; }
+        .quick-view-title { font-size: 24px; margin-bottom: 10px; color: var(--charcoal); }
+        .quick-view-price { font-size: 20px; font-weight: 500; margin-bottom: 15px; color: var(--dark-gray); }
+        .quick-view-description { margin-bottom: 20px; line-height: 1.6; color: var(--dark-gray); }
+        .quick-view-meta { margin-bottom: 20px; font-size: 14px; color: var(--dark-gray); }
+        .quick-view-meta span { margin-right: 15px; }
+        .quick-view-options { margin-bottom: 25px; }
+        .quick-view-option { margin-bottom: 15px; }
+        .quick-view-option-label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--charcoal); }
+        .quick-view-sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+        .quick-view-size { padding: 8px 15px; border: 1px solid var(--medium-gray); background-color: var(--white); cursor: pointer; transition: all 0.3s ease; }
+        .quick-view-size:hover { border-color: var(--dark-gray); }
+        .quick-view-size.selected { background-color: var(--black); color: var(--white); border-color: var(--black); }
+        .quick-view-actions { display: flex; gap: 15px; margin-top: 20px; }
+        .quick-view-quantity { display: flex; align-items: center; border: 1px solid var(--medium-gray); border-radius: 2px; }
+        .quick-view-quantity-btn { background: none; width: 40px; height: 40px; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--charcoal); }
+        .quick-view-quantity-input { width: 60px; height: 40px; border: none; border-left: 1px solid var(--medium-gray); border-right: 1px solid var(--medium-gray); text-align: center; font-family: 'Montserrat', sans-serif; font-size: 16px; }
+        .quick-view-add-to-cart { flex: 1; padding: 0 25px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+        .quick-view-add-to-cart:hover { background-color: var(--charcoal); }
+        
+        /* Cart Notification */
+        .cart-notification { position: fixed; bottom: 20px; right: 20px; background-color: #000; color: #fff; padding: 15px 25px; border-radius: 3px; z-index: 1002; display: flex; align-items: center; gap: 10px; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; }
+        
+        /* Authentication Modal Styles */
+        .auth-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center; z-index: 1005; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .auth-modal.active { opacity: 1; visibility: visible; }
+        .auth-content { background-color: var(--white); width: 90%; max-width: 450px; border-radius: 5px; position: relative; padding: 30px; }
+        .auth-close { position: absolute; top: 15px; right: 15px; background: none; font-size: 24px; color: var(--charcoal); }
+        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 1px solid var(--light-gray); }
+        .auth-tab { flex: 1; text-align: center; padding: 12px; background: none; font-weight: 500; color: var(--dark-gray); border-bottom: 2px solid transparent; }
+        .auth-tab.active { color: var(--black); border-bottom-color: var(--black); }
+        .auth-form { display: flex; flex-direction: column; gap: 15px; display: none; }
+        .auth-form.active { display: flex; }
+        .auth-input { padding: 12px 15px; border: 1px solid var(--medium-gray); border-radius: 2px; font-family: 'Montserrat', sans-serif; }
+        .auth-input:focus { outline: none; border-color: var(--dark-gray); }
+        .auth-btn { padding: 12px; background-color: var(--black); color: var(--white); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; margin-top: 10px; }
+        .auth-btn:hover { background-color: var(--charcoal); }
+        .auth-error { color: #d32f2f; font-size: 14px; margin-top: 5px; display: none; }
+        .auth-error.active { display: block; }
+        .auth-success { color: #2e7d32; font-size: 14px; margin-top: 5px; display: none; }
+        .auth-success.active { display: block; }
+        .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; }
+        .auth-switch-btn { background: none; color: var(--dark-gray); text-decoration: underline; margin-left: 5px; }
+        .user-menu { position: relative; }
+        .user-dropdown { position: absolute; top: 100%; right: 0; background-color: var(--white); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); border-radius: 5px; padding: 10px 0; min-width: 150px; display: none; z-index: 100; }
+        .user-menu.active .user-dropdown { display: block; }
+        .user-dropdown-item { display: block; padding: 8px 15px; font-size: 14px; color: var(--charcoal); transition: all 0.3s ease; }
+        .user-dropdown-item:hover { background-color: var(--light-gray); color: var(--black); }
+        
+        /* Paystack Button Container */
+        .paystack-button-container { margin-top: 20px; margin-bottom: 20px; }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) { .shop-container { padding: 0 15px 60px; } }
+        @media (max-width: 992px) {
+            .filters-sidebar { width: 250px; }
+            .shop-hero-title { font-size: 3rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .shop-container { flex-direction: column; }
+            .filters-sidebar { display: none; }
+            .mobile-filters-toggle { display: block; }
+            .shop-hero-title { font-size: 2.5rem; }
+            .shop-toolbar { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .sort-options { width: 100%; justify-content: space-between; }
+            .view-options { align-self: flex-end; }
+            .product-card.list-view { height: auto; flex-direction: column; }
+            .product-card.list-view .product-img { width: 100%; height: 250px; }
+            .search-input { width: 150px; }
+            .search-input:focus { width: 180px; }
+            .logo-text { font-size: 24px; }
+            .checkout-form { grid-template-columns: 1fr; }
+            .cart-sidebar { width: 100%; }
+            .quick-view-product { flex-direction: column; }
+            .quick-view-main-image { height: 300px; }
+            .quick-view-actions { flex-direction: column; }
+            .quick-view-quantity { width: 100%; justify-content: center; }
+            .quick-view-thumbnail { width: 60px; height: 60px; }
+        }
+        @media (max-width: 576px) {
+            .shop-hero { height: 50vh; }
+            .shop-hero-title { font-size: 2rem; }
+            .shop-hero-subtitle { font-size: 1rem; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-img { height: 180px; }
+            .product-info { padding: 12px; }
+            .product-title { font-size: 14px; margin-bottom: 5px; }
+            .product-price { font-size: 14px; }
+            .sort-options { flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; }
+            .sort-select { width: 100%; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-input { margin-bottom: 10px; }
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+            .top-bar-container { flex-direction: column; gap: 5px; }
+            .logo-text { font-size: 20px; }
+            .main-header { padding: 15px; }
+            .checkout-body { padding: 20px; }
+            .checkout-actions { flex-direction: column; gap: 10px; }
+            .back-btn, .next-btn { width: 100%; text-align: center; }
+        }
+        @media (max-width: 380px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .product-img { height: 220px; }
+            .shop-hero-title { font-size: 1.8rem; }
+            .page-btn { width: 35px; height: 35px; font-size: 12px; }
+            .page-btn.prev, .page-btn.next { padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-text">FREE SHIPPING ON ALL ORDERS OVER $200</div>
+            <div class="top-bar-links"></div>
+        </div>
+    </div>
+    
+    <!-- Main Header with Logo, Search, and Cart -->
+    <div class="main-header">
+        <div class="logo">
+            <div class="logo-img">
+                <img src="WhatsApp Image 2025-08-27 at 23.44.07_a5c4096a.jpg" alt="MANTARO Logo">
+            </div>
+            <div class="logo-text">MANTARO</div>
+        </div>
+        
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-menu" id="user-menu">
+                <a href="#" class="profile-icon" id="profile-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" class="user-dropdown-item" id="auth-signin">Sign In</a>
+                    <a href="#" class="user-dropdown-item" id="auth-signup">Sign Up</a>
+                    <a href="#" class="user-dropdown-item" id="user-orders" style="display: none;">My Orders</a>
+                    <a href="#" class="user-dropdown-item" id="auth-signout" style="display: none;">Sign Out</a>
+                </div>
+            </div>
+            
+            <a href="#" class="cart-icon" id="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay for when menu is open -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-content">
+            <button class="auth-close" id="auth-close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="signin">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form class="auth-form active" id="signin-form" data-form="signin">
+                <input type="email" class="auth-input" id="signin-email" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signin-password" placeholder="Password" required>
+                <div class="auth-error" id="signin-error"></div>
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signup-form" data-form="signup">
+                <input type="text" class="auth-input" id="signup-name" placeholder="Full Name" required>
+                <input type="email" class="auth-input" id="signup-email" placeholder="Email" required>
+                <input type="password" class="auth-input" id="signup-password" placeholder="Password" required>
+                <input type="password" class="auth-input" id="signup-confirm-password" placeholder="Confirm Password" required>
+                <div class="auth-error" id="signup-error"></div>
+                <div class="auth-success" id="signup-success"></div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            
+            <div class="auth-switch">
+                <span id="auth-switch-text">Don't have an account?</span>
+                <button class="auth-switch-btn" id="auth-switch-btn">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <div class="nav-sidebar" id="nav-sidebar">
+        <div class="nav-header">
+            <h3>Menu</h3>
+            <button class="nav-close" id="nav-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-wrapper">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="blocks.html" class="nav-link">Journal</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>                    
+                    <li class="nav-item"><a href="gifts.html" class="nav-link">Gifting</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-icons">
+                <button class="icon-btn" id="nav-profile">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-body" id="cart-body">
+            <div class="empty-cart-message" id="empty-cart-message">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="#featured" class="btn">Start Shopping</a>
+            </div>
+        </div>
+        
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-totals">
+                <div class="cart-subtotal">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <p class="shipping-note">Shipping & taxes calculated at checkout</p>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            <a href="#" class="continue-shopping" id="continue-shopping">Continue Shopping</a>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <button class="checkout-close" id="checkout-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="checkout-header">
+                <h2 class="checkout-title">Checkout</h2>
+                <div class="checkout-steps">
+                    <div class="checkout-step active" data-step="1">
+                        <span class="checkout-step-number">1</span>
+                        Shipping
+                    </div>
+                    <div class="checkout-step" data-step="2">
+                        <span class="checkout-step-number">2</span>
+                        Payment
+                    </div>
+                    <div class="checkout-step" data-step="3">
+                        <span class="checkout-step-number">3</span>
+                        Confirmation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkout-body">
+                <!-- Step 1: Shipping Information -->
+                <div class="checkout-section checkout-step-content active" data-step="1">
+                    <h3 class="checkout-section-title">Shipping Information</h3>
+                    <form class="checkout-form" id="shipping-form">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" id="shipping-first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" id="shipping-last-name" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="shipping-email" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-input" id="shipping-address" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" id="shipping-city" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <input type="text" class="form-input" id="shipping-state" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ZIP Code</label>
+                            <input type="text" class="form-input" id="shipping-zip" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Country</label>
+                            <select class="form-input" id="shipping-country" required>
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                            </select>
+                        </div>
+                    </form>
+                    
+                    <div class="checkout-actions">
+                        <button class="back-btn" id="back-to-cart">Back to Cart</button>
+                        <button class="next-btn" id="next-to-payment">Continue to Payment</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Payment Information -->
+                <div class="checkout-section checkout-step-content" data-step="2">
+                    <h3 class="checkout-section-title">Payment Information</h3>
+                    
+                    <!-- Paystack Button Container -->
+                    <div class="paystack-button-container" id="paystack-button-container"></div>
+                    
+                    <div class="checkout-summary">
+                        <h4 class="checkout-section-title">Order Summary</h4>
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Shipping</span>
+                            <span id="summary-shipping">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax</span>
+                            <span id="summary-tax">$0.00</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="summary-total">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button class="back-btn" id="back-to-shipping">Back to Shipping</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Order Confirmation -->
+                <div class="checkout-section checkout-step-content" data-step="3">
+                    <div class="success-message">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="checkout-section-title">Order Confirmed!</h3>
+                        <p>Thank you for your purchase. Your order has been successfully placed.</p>
+                        <p>Order ID: <strong>#MANT-2023-0012</strong></p>
+                        <p>You will receive a confirmation email shortly.</p>
+                        
+                        <div class="checkout-actions" style="margin-top: 30px;">
+                            <button class="back-btn" id="back-to-shop">Continue Shopping</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quick-view-modal">
+        <div class="quick-view-content">
+            <button class="quick-view-close" id="quick-view-close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="quick-view-body">
+                <div class="quick-view-product">
+                    <div class="quick-view-images">
+                        <div class="quick-view-main-image">
+                            <img id="quick-view-main-img" src="" alt="">
+                        </div>
+                        <div class="quick-view-thumbnails" id="quick-view-thumbnails"></div>
+                    </div>
+                    
+                    <div class="quick-view-details">
+                        <h2 class="quick-view-title" id="quick-view-title"></h2>
+                        <p class="quick-view-price" id="quick-view-price"></p>
+                        <p class="quick-view-description" id="quick-view-description"></p>
+                        
+                        <div class="quick-view-meta">
+                            <span>Category: <span id="quick-view-category"></span></span>
+                            <span>Collection: <span id="quick-view-collection"></span></span>
+                        </div>
+                        
+                        <div class="quick-view-options">
+                            <div class="quick-view-option">
+                                <label class="quick-view-option-label">Size</label>
+                                <div class="quick-view-sizes" id="quick-view-sizes"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-view-actions">
+                            <div class="quick-view-quantity">
+                                <button class="quick-view-quantity-btn" id="quick-view-decrease">-</button>
+                                <input type="text" class="quick-view-quantity-input" id="quick-view-quantity" value="1" readonly>
+                                <button class="quick-view-quantity-btn" id="quick-view-increase">+</button>
+                            </div>
+                            <button class="quick-view-add-to-cart" id="quick-view-add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Filter Overlay -->
+    <div class="mobile-filter-overlay" id="mobile-filter-overlay"></div>
+    
+    <!-- Mobile Filters Container -->
+    <div class="mobile-filters-container" id="mobile-filters-container">
+        <div class="mobile-filter-header">
+            <h3>Filter Products</h3>
+            <button class="mobile-filter-close" id="mobile-filter-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Filters Content -->
+        <div class="filter-section">
+            <h3 class="filter-title">Categories</h3>
+            <div class="filter-content">
+                <ul class="filter-options">
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-category-men" class="filter-checkbox" data-filter="category" value="men">
+                        <label for="mobile-category-men" class="filter-label">Men</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-category-women" class="filter-checkbox" data-filter="category" value="women">
+                        <label for="mobile-category-women" class="filter-label">Women</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-category-kids" class="filter-checkbox" data-filter="category" value="kids">
+                        <label for="mobile-category-kids" class="filter-label">Kids</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-category-footwear" class="filter-checkbox" data-filter="category" value="footwear">
+                        <label for="mobile-category-footwear" class="filter-label">Footwear</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-category-accessories" class="filter-checkbox" data-filter="category" value="accessories">
+                        <label for="mobile-category-accessories" class="filter-label">Accessories</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <h3 class="filter-title">Collections</h3>
+            <div class="filter-content">
+                <ul class="filter-options">
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-think" class="filter-checkbox" data-filter="collection" value="think-different">
+                        <label for="mobile-collection-think" class="filter-label">Think Different</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-believe" class="filter-checkbox" data-filter="collection" value="believe">
+                        <label for="mobile-collection-believe" class="filter-label">Believe in Yourself</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-avo" class="filter-checkbox" data-filter="collection" value="avo">
+                        <label for="mobile-collection-avo" class="filter-label">Aprils Very Own</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-entrepreneurs" class="filter-checkbox" data-filter="collection" value="entrepreneurs">
+                        <label for="mobile-collection-entrepreneurs" class="filter-label">Entrepreneurs</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-suits" class="filter-checkbox" data-filter="collection" value="suits">
+                        <label for="mobile-collection-suits" class="filter-label">Mantaro Suits</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-sports" class="filter-checkbox" data-filter="collection" value="sports">
+                        <label for="mobile-collection-sports" class="filter-label">Mantaro Sports</label>
+                    </li>
+                    <li class="filter-option">
+                        <input type="checkbox" id="mobile-collection-bikini" class="filter-checkbox" data-filter="collection" value="bikini">
+                        <label for="mobile-collection-bikini" class="filter-label">Bikini Collection</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <h3 class="filter-title">Price Range</h3>
+            <div class="filter-content">
+                <div class="price-range">
+                    <div class="price-inputs">
+                        <input type="number" class="price-input" id="mobile-min-price" placeholder="Min" min="0">
+                        <input type="number" class="price-input" id="mobile-max-price" placeholder="Max" min="0">
+                    </div>
+                    <input type="range" class="price-slider" id="mobile-price-slider" min="0" max="1000" step="50">
+                </div>
+            </div>
+        </div>
+        
+        <button class="filter-btn" id="mobile-apply-filters">Apply Filters</button>
+        <a href="#" class="clear-filters" id="mobile-clear-filters">Clear All Filters</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Shop Hero Section -->
+        <section class="shop-hero">
+            <div class="shop-hero-content">
+                <h1 class="shop-hero-title">Shop Our Collection</h1>
+                <p class="shop-hero-subtitle">Discover the essence of luxury with MANTARO's exclusive collection</p>
+            </div>
+        </section>
+
+        <!-- Shop Content -->
+        <div class="shop-container">
+            <!-- Mobile Filters Toggle -->
+            <button class="mobile-filters-toggle" id="mobile-filters-toggle">
+                <i class="fas fa-filter"></i> Filter Products
+            </button>
+            
+            <!-- Filters Sidebar (Desktop) -->
+            <div class="filters-sidebar" id="filters-sidebar">
+                <div class="filter-section">
+                    <h3 class="filter-title">Categories</h3>
+                    <div class="filter-content">
+                        <ul class="filter-options">
+                            <li class="filter-option">
+                                <input type="checkbox" id="category-men" class="filter-checkbox" data-filter="category" value="men">
+                                <label for="category-men" class="filter-label">Men</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="category-women" class="filter-checkbox" data-filter="category" value="women">
+                                <label for="category-women" class="filter-label">Women</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="category-kids" class="filter-checkbox" data-filter="category" value="kids">
+                                <label for="category-kids" class="filter-label">Kids</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="category-footwear" class="filter-checkbox" data-filter="category" value="footwear">
+                                <label for="category-footwear" class="filter-label">Footwear</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="category-accessories" class="filter-checkbox" data-filter="category" value="accessories">
+                                <label for="category-accessories" class="filter-label">Accessories</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">Collections</h3>
+                    <div class="filter-content">
+                        <ul class="filter-options">
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-think" class="filter-checkbox" data-filter="collection" value="think-different">
+                                <label for="collection-think" class="filter-label">Think Different</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-believe" class="filter-checkbox" data-filter="collection" value="believe">
+                                <label for="collection-believe" class="filter-label">Believe in Yourself</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-avo" class="filter-checkbox" data-filter="collection" value="avo">
+                                <label for="collection-avo" class="filter-label">Aprils Very Own</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-entrepreneurs" class="filter-checkbox" data-filter="collection" value="entrepreneurs">
+                                <label for="collection-entrepreneurs" class="filter-label">Entrepreneurs</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-suits" class="filter-checkbox" data-filter="collection" value="suits">
+                                <label for="collection-suits" class="filter-label">Mantaro Suits</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-sports" class="filter-checkbox" data-filter="collection" value="sports">
+                                <label for="collection-sports" class="filter-label">Mantaro Sports</label>
+                            </li>
+                            <li class="filter-option">
+                                <input type="checkbox" id="collection-bikini" class="filter-checkbox" data-filter="collection" value="bikini">
+                                <label for="collection-bikini" class="filter-label">Bikini Collection</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-title">Price Range</h3>
+                    <div class="filter-content">
+                        <div class="price-range">
+                            <div class="price-inputs">
+                                <input type="number" class="price-input" id="min-price" placeholder="Min" min="0">
+                                <input type="number" class="price-input" id="max-price" placeholder="Max" min="0">
+                            </div>
+                            <input type="range" class="price-slider" id="price-slider" min="0" max="1000" step="50">
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="filter-btn" id="apply-filters">Apply Filters</button>
+                <a href="#" class="clear-filters" id="clear-filters">Clear All Filters</a>
+            </div>
+            
+            <!-- Products Section -->
+            <div class="products-section">
+                <div class="shop-toolbar">
+                    <div class="results-count" id="results-count">Showing 12 of 48 products</div>
+                    <div class="sort-options">
+                        <span class="sort-label">Sort by:</span>
+                        <select class="sort-select" id="sort-select">
+                            <option value="featured">Featured</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name</option>
+                        </select>
+                    </div>
+                    <div class="view-options">
+                        <button class="view-btn grid-view active" data-view="grid">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn list-view" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="products-grid"></div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <div class="container">
+                <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+                <p class="newsletter-text">Stay updated with our latest collections, exclusive offers, and fashion tips.</p>
+                
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h4>MANTARO</h4>
+                        <p>Luxury fashion apparel designed for the modern individual who appreciates quality, style, and sophistication.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Men's Collection</a></li>
+                            <li><a href="#">Women's Collection</a></li>
+                            <li><a href="#">Kids' Collection</a></li>
+                            <li><a href="#">Accessories</a></li>
+                            <li><a href="#">Footwear</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Paris</li>
+                            <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                            <li><i class="fas fa-envelope"></i> info@mantaro.com</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 MANTARO. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://your-project.supabase.co';
+        const SUPABASE_ANON_KEY = 'your-anon-key';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Paystack Configuration
+        const PAYSTACK_PUBLIC_KEY = 'pk_test_your_paystack_public_key';
+        
+        // Product Data
+               const productsData = [
+            {
+                id: 1,
+                title: "Mantaro Riviera Shirt",
+                price: 400.00,
+                image: "RivieraShirt.jpg",
+                description: "A bold striped dress shirt with a refined contrast collar and cuffs, blending timeless tailoring with a modern edge. Ideal for statement-making formal looks or elevated casual style.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "M",
+                images: [
+                    "RivieraShirt.jpg",
+                ]
+            },
+            {
+                id: 2,
+                title: "Mantaro Legacy Tee",
+                price: 100.00,
+                image: "LegacyTee.jpg",
+                description: "A striking graphic tee featuring bold “MANTARO” branding and an artistic back-view print that captures emotion and timeless style, a perfect fusion of art, attitude, and simplicity.",
+                category: "men",
+                collection: "avo",
+                size: "S",
+                images: [
+                    "LegacyTee.jpg",
+                    "legacybk.png"
+            ]
+            },
+            {
+                id: 3,
+                title: "Mantaro Leather Jacket",
+                price: 860.00,
+                image: "leatherjacket.jpg",
+                description: "Crafted with precision and sophistication, this MANTARO jacket is a statement of timeless luxury with signature MT monogram.",
+                category: "men",
+                collection: "avo",
+                size: "L",
+                images: [
+                    "leatherjacket.jpg",
+                    "jacketback.jpg",
+                ]
+            },
+            {
+                id: 4,
+              title: "Mantaro Axis Polo",
+                price: 150.00,
+                image: "Mantaro Axis Polo.jpg",
+                description: "Precision meets sophistication. The Mantaro Axis Polo embodies the balance between performance and elegance — crafted from premium fabric for comfort and structure. Featuring the iconic Mantaro “M” emblem embroidered with metallic detailing, this piece redefines modern luxury in motion. Designed for those who lead with confidence and live with intent.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "M",
+                images: [
+                    "Mantaro Axis Polo.jpg",
+                ]
+                            },
+            {
+                id: 5,
+                title: "Starlit Mauve Set",
+                price: 250.00,
+                image: "PINK.jpg",
+                description: "A trendy mauve-pink two-piece set featuring a cropped hoodie and flared jeans with bold Mantaro lettering and star accents,the perfect mix of retro and streetwear style.",
+                category: "women",
+                collection: "believe",
+                size: "S",
+                images: [
+                    "PINK.jpg",
+                    "PINKHOOD.jpg",
+                    "pinktrousers.jpg"
+                ]
+            },
+            {
+                id: 6,
+                title: "Mantaro Rose Bloom Joggers",
+                price: 200.00,
+                image: "Mantaro Rose Bloom Joggers.jpg",
+                description: "Art meets streetwear — the Mantaro Rose Bloom Joggers feature striking rose vine artwork intertwined with bold branding. A perfect balance of elegance and edge, designed for those who wear their confidence like style.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Rose Bloom Joggers.jpg",
+                    "rosebloombk.png"
+                ]
+            },
+            {
+                id: 7,
+                title: "Mantaro Soleil Shirt",
+                price: 400.00,
+                image: "SoleilShirt.jpg",
+                description: "A refined dress shirt with a modern twist, featuring subtle stripes and a contrasting collar for a touch of sophistication. Perfect for both formal and smart-casual occasions, it radiates confidence and contemporary style.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "L",
+                images: [
+                    "SoleilShirt.jpg",
+                  
+                ]
+            },
+            {
+                id: 8,
+                title: "Mindshift Polo",
+                price: 100.00,
+                image: "thinkdifferentcollartee.jpg",
+                description: "Think bold. Stay different. The Mantaro Polo redefines classic cool.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "thinkdifferentcollartee.jpg",
+                    
+                ]
+            },
+            {
+                id: 9,
+                title: "Elegant Suit",
+                price: 400.00,
+                image: "thinkdifferentsuit.jpg",
+                description: "Sophisticated suit design for men with tailored fit and premium materials.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "S",
+                images: [
+                    "thinkdifferentsuit.jpg",
+                  
+                ]
+            },
+            {
+                id: 10,
+              title: "Emerald Prestige Set",
+                price: 400.00,
+                image: "elegantsuit.jpg",
+                description: "A deep green dress shirt paired with cream trousers — a refined up-and-down ensemble that radiates bold elegance and timeless sophistication.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "One Size",
+                images: [
+                    "elegantsuit.jpg"
+                ]
+            },
+            {
+                id: 11,
+                title: "Mantaro Signature Suit",
+                price: 400.00,
+                image: "SignatureSuit.jpg",
+                description: "A timeless tailored suit defined by its sharp lines and flawless fit. Crafted for modern sophistication, it perfectly balances classic elegance with contemporary confidence, ideal for any refined occasion.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "SignatureSuit.jpg",
+                ]
+            },
+            {
+                id: 12,
+                title: "Mantaro Noir Suit",
+                price: 500.00,
+                image: "noirsuit.jpg",
+                description: "A statement of pure sophistication, the Mantaro Noir Suit features sharp tailoring and a sleek silhouette for a bold yet timeless look. Perfect for evening events or high-profile occasions where elegance meets confidence.",
+                category: "men",
+                collection: "suits",
+                size: "S",
+                images: [
+                    "noirsuit.jpg",
+                   
+                ]
+            },
+            {
+                id: 13,
+                title: "Blush Executive Set",
+                price: 500.00,
+                image: "3rdsuitcolor.jpg",
+                description: "A stylish light pink dress shirt paired with dark tailored trousers — a sharp up-and-down ensemble for modern business or semi-formal wear.",
+                category: "men",
+                collection: "suits",
+                size: "L",
+                images: [
+                    "3rdsuitcolor.jpg",
+                ]
+            },
+              {
+                id: 14,
+                title: "Sky Classic Set",
+                price: 500.00,
+                image: "5thsuit.jpg",
+                description: "A refined light blue dress shirt paired with dark tailored trousers — a sharp, balanced up-and-down look perfect for business or formal occasions.",
+                category: "men",
+                collection: "suits",
+                size: "L",
+                images: [
+                    "5thsuit.jpg"
+                ]
+            },
+            {
+                id: 15,
+                title: "Cream Prestige Set",
+                price: 400.00,
+                image: "4thsuitcolor.jpg",
+                description: "A refined cream dress shirt paired with dark tailored trousers — an elegant up-and-down ensemble that exudes sophistication and timeless style.",
+                category: "men",
+                collection: "suits",
+                size: "One Size",
+                images: [
+                    "4thsuitcolor.jpg",
+                ]
+            },
+             {
+                id: 16,
+                title: "Amber Elite Set",
+                price: 400.00,
+                image: "2ndsuitcolor.jpg",
+                description: "A bold burnt-orange dress shirt paired with cream trousers — a striking up-and-down look that blends modern confidence with refined elegance.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "One Size",
+                images: [
+                    "2ndsuitcolor.jpg",
+                ]
+            },
+             {
+                id: 17,
+                
+                title: "Mantaro Visionary Tee",
+                price: 100.00,
+                image: "Mantaro Visionary Tee.jpg",
+                description: "A statement piece for the creative mind. The Mantaro Visionary Tee captures the power of perception — blending art and intellect through minimalist surrealism. Designed in soft premium cotton, it challenges convention and embodies the Mantaro spirit: Think Different. Be Fearless.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Visionary Tee.jpg",
+                ]
+                
+            },
+            {
+                id: 18,
+                title: "Ocean Spirit",
+                price: 100.00,
+                image: "oko.jpg",
+                description: "A sea-green and beige gradient T-shirt featuring a bold wave graphic and “Ocean Spirit” text — a relaxed, beach-inspired piece perfect for casual wear.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "oko.jpg"
+                ]
+            },
+            {
+                id: 19,
+                title: "Ocean Spirit",
+                price: 100.00,
+                image: "oceanspirit.jpg",
+                description: "Ride the vibe. The Mantaro Ocean Spirit tee channels the power and calm of the sea.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "oceanspirit.jpg"
+                ]
+            },
+             {
+                id: 20,
+                      
+                title: "Mantaro: The Ascendant Tee",
+                price: 100.00,
+                image: "Mantaro The Ascendant Tee.jpg",
+                description: "A graphic exploration of power and awakening. The Ascendant Tee captures the moment before transformation — where energy, will, and destiny collide. Crafted in heavyweight cotton for a structured silhouette, it embodies the dark sophistication of the Mantaro universe.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro The Ascendant Tee.jpg",
+                ]         
+            },
+              {
+                id: 21,
+                title: "Mantaro Apex Hoodie",
+                price: 600.00,
+                image: "Mantaro Apex Hoodie.jpg",
+                description: "A bold streetwear statement featuring a striking “M” emblem and “Think Different” print. The Mantaro Apex Hoodie combines futuristic design with edgy details like diagonal zippers and sleeve straps — built for those who lead, not follow.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Apex Hoodie.jpg",
+                    "apexback.png"
+                ]
+            },
+             {
+                id: 22,
+                title: "Mantaro Velocity Jacket",
+                price: 900.00,
+                image: "Mantaro Velocity Jacket.png",
+                description: "A dynamic statement piece featuring a bold “M” emblem and “Think Different” typography. The Mantaro Velocity Jacket blends sporty edge with luxury detailing — perfect for those who move with confidence and individuality.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Velocity Jacket.png",
+                    "velocitybk.jpg"
+                ]
+            },
+              {
+                id: 23,
+                title: "Mantaro Inspire Varsity Jacket",
+                price: 600.00,
+                image: "Mantaro Inspire Varsity Jacket.jpg",
+                description: "A vibrant statement piece designed to spark creativity — featuring bold embroidery with empowering phrases like “Think Different,” “Think Bold,” and “Be Creative.” The Mantaro Inspire Varsity Jacket blends playful energy with motivational style, perfect for dreamers and doers alike.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Inspire Varsity Jacket.jpg",
+                    "VarsityJacket.jpg"
+                ]
+            },
+            {
+                id: 24,
+                title: "Mantaro Circuit Track Pants",
+                price: 200.00,
+                image: "Mantaro Circuit Track Pants.jpg",
+                description: "Streamlined and futuristic, the Mantaro Circuit Track Pants feature sleek contour piping and a modern utility pocket for a bold, tech-inspired aesthetic. Designed for comfort and edge — perfect for motion, style, and statement.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Circuit Track Pants.jpg",
+                ]
+            },
+            {
+                id: 25,
+                title: "Mantaro Innovate Tee",
+                price: 100.00,
+                image: "Mantaro Innovate Tee.jpg",
+                description: "A bold statement piece for the visionaries — the Mantaro Innovate Tee blends classical art with modern street style. Featuring layered typography, a striking bust graphic, and the powerful motto “Innovate or Fade,” it embodies creativity, confidence, and forward-thinking design.",
+                category: "men",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Innovate Tee.jpg",
+                ]
+            },
+              {
+                id: 26,
+                title: "Mantaro Vision Tee",
+                price: 100.00,
+                image: "Mantaro Vision Tee.jpg",
+                description: "Where classic art meets bold street expression — the Mantaro Vision Tee features layered typography, a reimagined bust graphic, and edgy design details that symbolize creativity without limits. Designed for thinkers, dreamers, and rebels who see the world differently.",
+                category: "men",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Vision Tee.jpg",
+                ]
+            },
+            {
+                id: 27,
+                title: "Mantaro Vision Tee",
+                price: 100.00,
+                image: "Mantaro VisionTee.jpg",
+                description: "A vibrant green graphic T-shirt featuring bold pink and black text with an artistic statue print — a modern, street-style piece that blends art and attitude.",
+                category: "men",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro VisionTee.jpg"
+                ]
+            },
+                  {
+                id: 28,
+                title: "Mantaro Signature Mini Bag",
+                price: 229.00,
+                image: "Mantaro Signature Mini Bag.jpg",
+                description: "Elegant, structured, and timeless — the Mantaro Signature Mini Bag combines luxury craftsmanship with bold personality. Featuring premium leather, gold-toned “MT” initials, and a wrapped handle, it’s the perfect statement piece for those who carry confidence with style.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Signature Mini Bag.jpg",
+                ]
+            },
+                  {
+                id: 29,
+                title: "Mantaro Luxe Tassel Bag",
+                price: 229.00,
+                image: "Mantaro Luxe Tassel Bag.jpg",
+                description: "The Mantaro Luxe Tassel Bag is a statement of refined elegance and modern flair. Crafted in soft sage green leather with gold hardware and a signature tassel charm, it embodies sophistication and creativity — perfect for those who think and dress differently.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Luxe Tassel Bag.jpg",
+                ]
+            },
+              {
+                id: 30,
+                title: "Mantaro Gem Chain Bag",
+                price: 229.00,
+                image: "Mantaro Gem Chain Bag.jpg",
+                description: "The Mantaro Gem Chain Bag merges luxury with artistry. Crafted from rich black leather and accented with a jeweled gold chain, it’s a masterpiece of elegance and edge. The gold “MT” emblem adds a bold signature touch — perfect for those who shine differently.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Gem Chain Bag.jpg",
+                ]
+            },
+               {
+                id: 31,
+                title: "Mantaro Pearl Elegance Bag",
+                price: 229.00,
+                image: "Mantaro Pearl Elegance Bag.jpg",
+                description: "Grace meets luxury in the Mantaro Pearl Elegance Bag. Designed in soft cream leather with gold detailing and pearl accents, it radiates sophistication and timeless charm. The iconic “MT” emblem crowns this piece — made for those who define elegance on their own terms.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Pearl Elegance Bag.jpg",
+                ]
+            },
+                  {
+                id: 32,
+                title: "Mantaro Classic Check Set",
+                price: 299.00,
+                image: "Mantaro Classic Check Set.jpg",
+                description: "The Mantaro Classic Check Set redefines timeless elegance. Featuring a cropped jacket and matching skirt in a bold houndstooth pattern with gold-button detailing, this ensemble fuses sophistication with a modern edge. Finished with the iconic Mantaro “M” emblem — it’s power dressing, reimagined.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Classic Check Set.jpg",
+                     "Mantaro Classic CheckSet.jpg"
+                ]
+            },
+             {
+                id: 33,
+                title: "Mantaro Noir Edge Dress",
+                price: 229.00,
+                image: "Mantaro Noir Edge Dress.jpg",
+                description: "The Mantaro Noir Edge Dress is a bold statement of modern elegance. Crafted in sleek black with an asymmetric hemline, it features the signature “M” emblem and subtle leather detailing. A perfect fusion of power and sophistication for those who dare to stand out.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Noir Edge Dress.jpg",
+                ]
+            },
+             {
+                id: 34,
+                title: "Mantaro Flex Essentials Set",
+                price: 229.00,
+                image: "Mantaro Flex Essentials Set.jpg",
+                description: "Sleek, minimal, and made for movement — the Mantaro Flex Essentials Set combines comfort with modern edge. Featuring a bodysuit, mesh-sleeve crop top, and high-waist leggings, this all-black trio is perfect for effortless style that transitions from studio to street.",
+                category: "women",
+                collection: "sports",
+                size: "M",
+                images: [
+                    "Mantaro Flex Essentials Set.jpg",
+                ]
+            },
+               {
+                id: 35,
+                title: "Mantaro Icon Leather Skirt",
+                price: 229.00,
+                image: "Mantaro Icon Leather Skirt.jpg",
+                description: "The Mantaro Icon Leather Skirt blends edgy attitude with refined craftsmanship. Made from premium vegan leather, it features the signature Mantaro emblem in bold embroidery. A timeless piece designed for confidence, style, and modern rebellion.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Icon Leather Skirt.jpg",
+                ]
+            },
+            {
+                id: 36,
+                title: "Mantaro Active Fit Set",
+                price: 229.00,
+                image: "Mantaro Active Fit Set.jpg",
+                description: "Designed for movement and confidence, the Mantaro Active Fit Set pairs a sleek cropped top with high-waisted shorts for the perfect athletic edge. Crafted from premium stretch fabric, it delivers comfort, flexibility, and unmistakable Mantaro style — made to move differently.",
+                category: "women",
+                collection: "sports",
+                size: "M",
+                images: [
+                    "Mantaro Active Fit Set.jpg",
+                ]
+            },
+               {
+                id: 37,
+                title: "Mantaro Stellar Button-Up",
+                price: 229.00,
+                image: "Mantaro Stellar Button-Up.jpg",
+                description: "The Mantaro Stellar Button-Up redefines classic tailoring with bold expression. Featuring a sleek khaki finish, extended cuffs, and the signature Mantaro logo paired with twin star graphics — it’s where minimalism meets cosmic energy. Designed for those who stand out effortlessly.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Stellar Button-Up.jpg",
+                ]
+            },
+                 {
+                id: 38,
+                title: "Mantaro Essential Wide-Leg Pants",
+                price: 200.00,
+                image: "Mantaro Essential Wide-Leg Pants.jpg",
+                description: "Effortlessly sleek and comfortable, the Mantaro Essential Wide-Leg Pants combine relaxed tailoring with bold identity. Crafted from premium soft fabric, these pants feature a modern silhouette and the signature Mantaro logo for a touch of statement minimalism — perfect for both casual and elevated looks.",
+                category: "women",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Essential Wide-Leg Pants.jpg",
+                ]
+            },
+             {
+                id: 39,
+                title: "Mantaro “Think Different” Pom Beanie",
+                price: 45.00,
+                image: "Mantaro “Think Different” Pom Beanie.jpg",
+                description: "Stay warm while standing out. The Mantaro “Think Different” Pom Beanie combines premium ribbed knit texture with a bold embroidered logo and slogan. Finished with a luxe faux-fur pom, it’s designed for thinkers, creators, and rule-breakers who move against the ordinary.",
+                category: "accessories",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro “Think Different” Pom Beanie.jpg",
+                ]
+            },
+                  {
+                id: 40,
+                title: "Mantaro Heritage Cap",
+                price: 50.00,
+                image: "Mantaro Heritage Cap.jpg",
+                description: "The Mantaro Heritage Cap brings a vintage twist to modern streetwear. With its two-tone cream and forest green palette, embroidered Mantaro logo, and “Quality Apparel – Est. 2024” detailing, it embodies craftsmanship and timeless design. The structured fit and curved brim make it the perfect finishing piece for any casual or sporty look.",
+                category: "accessories",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Heritage Cap.jpg",
+                    "Mantaro HeritageCap.jpg"
+                ]
+            },
+                    {
+                id: 41,
+                title: "Mantaro Monarch High-Tops",
+                price: 229.00,
+                image: "Mantaro Monarch High-Tops.jpg",
+                description: "The Mantaro Monarch High-Tops redefine luxury streetwear with bold design and precision craftsmanship. Featuring a clean white and navy palette accented by gold Mantaro emblems, these sneakers fuse performance comfort with high-end style. Built for those who walk with purpose — where every step makes a statement.",
+                category: "accessories",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Monarch High-Tops.jpg",
+                    "Mantaro Monarch HighTops.jpg"
+                ]
+            },
+                      {
+                id: 42,
+                title: "Mantaro Phantom Runners",
+                price: 229.00,
+                image: "Mantaro Phantom Runners.jpg",
+                description: "Bold. Sleek. Unstoppable. The Mantaro Phantom Runners fuse urban edge with athletic performance. Crafted in matte black with a metallic silver Mantaro emblem, these sneakers embody precision, speed, and power. Designed for those who move in silence but make their presence known.",
+                category: "footwear",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Phantom Runners.jpg",
+                ]
+            },
+                 {
+                      id: 43,
+                title: "Mantaro Shadow Highs",
+                price: 229.00,
+                image: "Mantaro Shadow Highs.jpg",
+                description: "The Mantaro Shadow Highs embody stealth luxury — where minimalism meets dominance. Draped in all-black leather with a sleek silver Mantaro emblem, these kicks redefine power dressing. Clean, bold, and unapologetically confident — made for those who own the night.",
+                category: "footwear",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Shadow Highs.jpg",
+                ]
+            },
+                {
+                      id: 44,
+                title: "Mantaro Desert Flux",
+                price: 229.00,
+                image: "Mantaro Desert Flux.jpg",
+                description: "Where comfort meets class — the Mantaro Desert Flux blends minimal design with elevated texture. Featuring warm beige tones and a sculpted silhouette, these sneakers are built for movement and made for style. Effortlessly refined, endlessly versatile — luxury that walks with you.",
+                category: "footwear",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Desert Flux.jpg",
+                ]
+            },
+               {
+                      id: 45,
+                title: "Mantaro Eclipse Runners",
+                price: 229.00,
+                image: "Mantaro Eclipse Runners.jpg",
+                description: "Timeless design with a modern edge — the Mantaro Eclipse Runners redefine everyday sophistication. Featuring a smooth white and sand palette accented with the signature gold Mantaro emblem, these sneakers deliver both style and substance. Lightweight, refined, and built for limitless motion.",
+                category: "footwear",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Eclipse Runners.jpg",
+                ]
+            },
+            
+               {
+                      id: 46,
+                       title: "Mantaro Sneakers",
+                price: 199.00,
+                image: "sneakerso.jpg",
+                description: "Premium sneakers with comfortable cushioning and stylish Mantaro branding.",
+                category: "footwear",
+                collection: "sports",
+                size: "M",
+                images: [
+                    "sneakerso.jpg",
+                    "sneakers.jpg",
+                     ]
+            },
+             {
+                      id: 47,
+                       title: "Mantaro Embroidered Classic Shirt",
+                price: 200.00,
+                image: "IMG-20251007-WA0019.jpg",
+                description: "Smart. Subtle. Statement. The Mantaro Embroidered Shirt brings art to classic style.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "IMG-20251007-WA0019.jpg",
+                     "desuu.png",                   
+                ]
+            },
+              {
+                      id: 48,
+                        title: "Mantaro Eclipse Shirt",
+                price: 200.00,
+                image: "eclpsshirt.jpg",
+                description: "A minimalist masterpiece, the Mantaro Eclipse Shirt delivers refined sophistication through clean lines and flawless tailoring, the perfect balance of elegance and modern edge.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "M",
+                images: [
+                    "eclpsshirt.jpg",
+                    "eclipsbk.jpg"
+                ]
+                
+            },
+              {
+                      id: 49,
+                title: "Mantaro Inspire Sweatpants",
+                price: 200.00,
+                image: "Mantaro Inspire Sweatpants.jpg",
+                description: "The Mantaro Inspire Sweatpants are designed to move with purpose. Crafted from soft, heavyweight cotton-blend fleece, they deliver all-day comfort with a motivational edge. The bold “BELIEVE IN YOURSELF” print reinforces Mantaro’s core philosophy of strength and self-belief. Finished with the signature winged “M” emblem, these pants are a symbol of ambition and authenticity.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Inspire Sweatpants.jpg",
+                ]
+            },
+             {
+                      id: 50,
+               title: "Mantaro Inspire Joggers",
+                price: 200.00,
+                image: "Inspire Jogger.jpg",
+                description: "Confidence in motion. The Mantaro Inspire Joggers are built for those who move with intent — blending comfort, motivation, and precision design. Crafted from soft, midweight fleece with a tapered athletic fit, they feature the empowering statement “BELIEVE IN YOURSELF” boldly along the leg, reminding you to push forward every step of the way. The Mantaro emblem seals it with purpose and style.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Inspire Jogger.jpg",
+                ]
+            },
+             {
+                      id: 51,
+                      title: "Mantaro Inspire Crewneck",
+                price: 150.00,
+                image: "Mantaro Inspire Crewneck.jpg",
+                description: "Stay warm, stay driven. The Mantaro Inspire Crewneck delivers comfort and motivation in equal measure. Crafted from ultra-soft cotton fleece, it’s designed to empower your mindset with the bold “BELIEVE IN YOURSELF” graphic. The signature Mantaro emblem sits proudly above — a symbol of resilience, ambition, and inner strength.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Inspire Crewneck.jpg",
+                ]
+                
+            },
+             {
+                      id: 52,
+                       title: "Mantaro Mindscape Tee",
+                price: 150.00,
+                image: "Mindscape Tee.jpg",
+                description: "Step into the realm of imagination with the Mantaro Mindscape Tee — a visual expression of creativity and intellect. The surreal artwork symbolizes growth, curiosity, and inner vision, reflecting Mantaro’s philosophy to Think Different. Printed on a premium cotton base with a soft-touch finish, it blends artistic depth with everyday comfort.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mindscape Tee.jpg",
+                
+                ]
+            },
+            {
+                      id: 53,
+                title: "Mantaro Inspire Tee",
+                price: 100.00,
+                image: "Mantaro Inspire Tee.jpg",
+                description: "A message that defines movement. The Mantaro Inspire Tee combines sleek streetwear aesthetics with a timeless statement — Believe In Yourself. Designed to remind you of your power and potential, this tee is crafted from premium soft-touch cotton with the signature Mantaro “M” logo front and center, symbolizing ambition, strength, and authenticity.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Inspire Tee.jpg",
+                ]
+            },
+            {
+                      id: 54,
+                title: "Mantaro Velocity Tee",
+                price: 100.00,
+                image: "Mantaro Velocityee.jpg",
+                description: "Speed, precision, and belief — the Mantaro Velocity Tee captures all three. Designed with dynamic contrast panels and minimalist branding, this piece fuses sport-inspired energy with Mantaro’s motivational identity. The bold “Believe In Yourself” statement reminds you that progress starts within.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Velocityee.jpg",
+                ]
+            },
+             {
+                      id: 55,
+                title: "Mantaro “Believe In Yourself” Hoodie",
+                price: 500.00,
+                image: "Mantaro “Believe In Yourself” Hoodie.jpg",
+                description: "The Mantaro “Believe In Yourself” Hoodie is more than just streetwear — it’s a statement of confidence and self-belief. Crafted from premium heavyweight cotton, this hoodie combines comfort, durability, and modern design.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro “Believe In Yourself” Hoodie.jpg",
+                ]
+            },
+              {
+                      id: 56,
+                title: "Mantaro Bloom Corduroy Jacket",
+                price: 600.00,
+                image: "Mantaro Bloom Corduroy Jacket.jpg",
+                description: "The Mantaro Bloom Corduroy Jacket blends timeless craftsmanship with artistic flair. Designed in deep navy corduroy, this jacket features beautifully embroidered floral and butterfly motifs — symbols of growth, freedom, and transformation. The Mantaro logo is elegantly stitched on the chest pocket, adding a signature touch of sophistication.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Bloom Corduroy Jacket.jpg",
+                    "Mantaro Bloom Corduroy Jacket00.jpg"
+                ]
+            },
+             {
+                      id: 57,
+                title: "Mantaro Tricolor “Believe In Yourself” Track Pants",
+                price: 200.00,
+                image: "Mantaro Tricolor “Believe In Yourself” Track Pants.jpg",
+                description: "The Mantaro Tricolor “Believe In Yourself” Track Pants combine bold design with motivational energy. Featuring a striking cream, blue, and red block pattern, these pants make a confident statement while keeping you comfortable in motion.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Tricolor “Believe In Yourself” Track Pants.jpg",
+                ]
+            },
+            {
+                      id: 58,
+                title: "Mantaro Tricolor “Believe In Yourself” Joggers",
+                price: 200.00,
+                image: "Mantaro Tricolor “Believe In Yourself” Joggers.jpg",
+                description: "The Mantaro Tricolor “Believe In Yourself” Joggers bring motivation and modern style together in one powerful design. Crafted from premium soft fleece, these joggers feature a bold cream, blue, and red color-block pattern that makes a confident visual statement.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro Tricolor “Believe In Yourself” Joggers.jpg",
+                ]
+            },
+            {
+                      id: 59,
+                title: "Mantaro “Believe In Yourself” Tricolor Hoodie",
+                price: 300.00,
+                image: "Mantaro “Believe In Yourself” Tricolor Hoodie.jpg",
+                description: "The Mantaro “Believe In Yourself” Tricolor Hoodie delivers bold confidence and streetwear comfort in perfect balance. Featuring a dynamic red, gray, and blue color-block design, this hoodie embodies self-belief and individuality — the essence of Mantaro’s philosophy.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro “Believe In Yourself” Tricolor Hoodie.jpg",
+                ]
+            },
+             {
+                      id: 60,
+                title: "Mantaro “Believe In Yourself” Tri-Tone Performance Shorts",
+                price: 150.00,
+                image: "Mantaro “Believe In Yourself” Tri-Tone Performance Shorts.jpg",
+                description: "The Mantaro “Believe In Yourself” Tri-Tone Performance Shorts combine bold color, comfort, and motivation in a standout design. Featuring a striking navy blue, gray, and white diagonal color-block pattern, these shorts are built for those who lead with confidence and self-belief.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro “Believe In Yourself” Tri-Tone Performance Shorts.jpg",
+                ]
+            },
+              {
+                      id: 61,
+                title: "Mantaro “Believe In Yourself” Forest Green Shorts",
+                price: 100.00,
+                image: "Mantaro “Believe In Yourself” Forest Green Shorts.jpg",
+                description: "The Mantaro “Believe In Yourself” Forest Green Shorts combine minimalist design with a powerful message. Crafted from premium cotton-blend fleece, these shorts offer both comfort and confidence, making them perfect for workouts, casual wear, or downtime.",
+                category: "men",
+                collection: "believe",
+                size: "M",
+                images: [
+                    "Mantaro “Believe In Yourself” Forest Green Shorts.jpg",
+                ]
+            },
+     {
+                id: 62,
+                title: "Mantaro Varsity Jacket",
+                price: 600.00,
+                image: "Mantaro Varsity Jacket.jpg",
+                description: "A classic varsity jacket with a modern edge, featuring “Think Different” embroidery and striped trim details — bold, timeless, and effortlessly cool.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Varsity Jacket.jpg",
+                ]
+            },
+            {
+                id: 63,
+                title: "Mantaro Vision Hoodie",
+                price: 860.00,
+                image: "Mantaro Vision Hoodie.jpg",
+                description: "A statement hoodie featuring bold “Think Different.” lettering and unique lace-up hood detailing — designed for creators who stand out from the crowd.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "Mantaro Vision Hoodie.jpg",
+                    
+                ]
+            },
+            {
+                id: 64,
+                title: "Mantaro Lace Utility Joggers",
+                price: 200.00,
+                image: "Mantaro Lace Utility Joggers.jpg",
+                description: "A bold fusion of street and utility design — the Mantaro Lace Utility Joggers feature standout lace-up detailing and functional cargo pockets. Built for comfort and confidence, they redefine modern streetwear with a touch of rebellion.",
+                category: "men",
+                collection: "avo",
+                size: "M",
+                images: [
+                    "Mantaro Lace Utility Joggers.jpg",
+                ]
+            }, {
+                      id: 65,
+                title: "Mantaro Noir & Ivory Elegance Set",
+                price: 100.00,
+                image: "Mantaro Noir & Ivory Elegance Set.jpg",
+                description: "The Mantaro Noir & Ivory Elegance Set embodies timeless sophistication with a modern edge. This refined ensemble pairs a jet-black pleated dress shirt with cream ivory tailored trousers, creating a striking balance of contrast and class.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "M",
+                images: [
+                    "Mantaro Noir & Ivory Elegance Set.jpg",
+                ]
+            },
+             {
+                id: 66,
+                title: "Mantaro Ascent Suit",
+                price: 1000.00,
+                image: "Ascentsuit.jpg",
+                description: "Bold. Sleek. Unconventional. The Mantaro Asymmetric Suit redefines modern sophistication.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Ascentsuit.jpg",
+                ]
+            },
+             {
+                id: 67,
+                title: "Mantaro Mindset Tee",
+                price: 100.00,
+                image: "MindsetTee.jpg",
+                description: "A bold statement piece featuring a detailed skull graphic with the words “Think different.” — merging art, intellect, and rebellion. The Mantaro Mindset Tee redefines creativity with attitude and depth.",
+                category: "men",
+                collection: "think-different",
+                size: "M",
+                images: [
+                    "MindsetTee.jpg",
+                    "backmindest.png"
+                ]
+            },
+              {
+                id: 68,
+                title: "Royal Classic Suit",
+                price: 600.00,
+                image: "Royal Classic Suit.jpg",
+                description: "A distinguished navy blue double-breasted suit paired with a crisp white shirt and patterned tie — a timeless ensemble that exudes confidence and refined sophistication.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Royal Classic Suit.jpg",
+                ]
+            },
+           
+             {
+                id: 69,
+                title: "Sapphire Executive Suit",
+                price: 600.00,
+                image: "Sapphire Executive Suit.jpg",
+                description: "A sharp navy-blue double-breasted suit paired with a crisp white shirt and patterned tie — a powerful and elegant choice for the modern professional.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Sapphire Executive Suit.jpg",
+                ]
+            },   
+              {
+                id: 70,
+                title: "Sapphire Executive Suit",
+                price: 600.00,
+                image: "Silver Executive Suit.jpg",
+                description: "A sleek light gray suit paired with a crisp white shirt and patterned green tie — a polished and versatile look for both business and formal occasions.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Silver Executive Suit.jpg",
+                ]
+            },  
+              {
+                id: 71,
+                title: "Royal Heritage Suit",
+                price: 600.00,
+                image: "Royal Heritage Suit.jpg",
+                description: "A refined royal blue suit paired with a crisp white shirt and patterned tie — a sophisticated ensemble that balances classic tailoring with bold modern style.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Royal Heritage Suit.jpg",
+                ]
+            },                               
+            {
+                id: 72,
+                title: "Midnight Prestige Suit",
+                price: 600.00,
+                image: "Midnight Prestige Suit.jpg",
+                description: "A sophisticated black double-breasted suit paired with a crisp white shirt and golden patterned tie — a timeless look that conveys power, class, and refinement.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Midnight Prestige Suit.jpg",
+                ]
+            },                               
+            {
+                id: 73,
+                title: "Navy Executive Suit",
+                price: 600.00,
+                image: "Navy Executive Suit.jpg",
+                description: "A classic navy-blue suit paired with a white shirt and red-striped tie — a sharp, versatile ensemble ideal for business or formal occasions.",
+                category: "men",
+                collection: "suits",
+                size: "M",
+                images: [
+                    "Navy Executive Suit.jpg",
+                ]
+            }, 
+             {
+                id: 74,
+                title: "Classic Tuxedo Set",
+                price: 600.00,
+                image: "Classic Tuxedo Set.jpg",
+                description: "A timeless white tuxedo shirt with pleated detailing and black stud buttons, paired with sleek black trousers — a refined ensemble made for elegant formal occasions.",
+                category: "men",
+                collection: "entrepreneurs",
+                size: "M",
+                images: [
+                    "Classic Tuxedo Set.jpg",
+                ]
+            }, 
+        ];
+        // Global Variables
+        let currentPage = 1;
+        const productsPerPage = 8;
+        let cart = JSON.parse(localStorage.getItem('mantaro_cart')) || [];
+        let currentView = 'grid';
+        let filteredProducts = [...productsData];
+        let currentUser = null;
+
+        // Quick View Variables
+        let currentQuickViewProduct = null;
+        let selectedSize = null;
+        let quickViewQuantityValue = 1;
+
+        // DOM Elements
+        const productsGrid = document.getElementById('products-grid');
+        const paginationContainer = document.getElementById('pagination');
+        const resultsCount = document.getElementById('results-count');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartClose = document.getElementById('cart-close');
+        const cartBody = document.getElementById('cart-body');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartFooter = document.getElementById('cart-footer');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const continueShopping = document.getElementById('continue-shopping');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const checkoutClose = document.getElementById('checkout-close');
+        const backToCart = document.getElementById('back-to-cart');
+        const nextToPayment = document.getElementById('next-to-payment');
+        const backToShipping = document.getElementById('back-to-shipping');
+        const backToShop = document.getElementById('back-to-shop');
+        const overlay = document.getElementById('overlay');
+        const hamburger = document.getElementById('hamburger');
+        const navSidebar = document.getElementById('nav-sidebar');
+        const navClose = document.getElementById('nav-close');
+
+        // Quick View DOM Elements
+        const quickViewModal = document.getElementById('quick-view-modal');
+        const quickViewClose = document.getElementById('quick-view-close');
+        const quickViewMainImg = document.getElementById('quick-view-main-img');
+        const quickViewThumbnails = document.getElementById('quick-view-thumbnails');
+        const quickViewTitle = document.getElementById('quick-view-title');
+        const quickViewPrice = document.getElementById('quick-view-price');
+        const quickViewDescription = document.getElementById('quick-view-description');
+        const quickViewCategory = document.getElementById('quick-view-category');
+        const quickViewCollection = document.getElementById('quick-view-collection');
+        const quickViewSizes = document.getElementById('quick-view-sizes');
+        const quickViewDecrease = document.getElementById('quick-view-decrease');
+        const quickViewIncrease = document.getElementById('quick-view-increase');
+        const quickViewQuantity = document.getElementById('quick-view-quantity');
+        const quickViewAddToCart = document.getElementById('quick-view-add-to-cart');
+
+        // Auth DOM Elements
+        const authModal = document.getElementById('auth-modal');
+        const authClose = document.getElementById('auth-close');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const signinForm = document.getElementById('signin-form');
+        const signupForm = document.getElementById('signup-form');
+        const signinError = document.getElementById('signin-error');
+        const signupError = document.getElementById('signup-error');
+        const signupSuccess = document.getElementById('signup-success');
+        const authSwitchBtn = document.getElementById('auth-switch-btn');
+        const authSwitchText = document.getElementById('auth-switch-text');
+        const profileIcon = document.getElementById('profile-icon');
+        const userMenu = document.getElementById('user-menu');
+        const userDropdown = document.getElementById('user-dropdown');
+        const authSignin = document.getElementById('auth-signin');
+        const authSignup = document.getElementById('auth-signup');
+        const userOrders = document.getElementById('user-orders');
+        const authSignout = document.getElementById('auth-signout');
+        const navProfile = document.getElementById('nav-profile');
+
+        // Mobile Filter DOM Elements
+        const mobileFiltersToggle = document.getElementById('mobile-filters-toggle');
+        const mobileFiltersContainer = document.getElementById('mobile-filters-container');
+        const mobileFilterClose = document.getElementById('mobile-filter-close');
+        const mobileFilterOverlay = document.getElementById('mobile-filter-overlay');
+        const mobileApplyFilters = document.getElementById('mobile-apply-filters');
+        const mobileClearFilters = document.getElementById('mobile-clear-filters');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+            setupEventListeners();
+            initAuth();
+            initQuickView();
+        });
+
+        // Initialize Authentication
+        async function initAuth() {
+            // Check for existing session
+            const { data, error } = await supabase.auth.getSession();
+            if (data.session) {
+                currentUser = data.session.user;
+                updateAuthUI();
+            }
+            
+            // Listen for auth state changes
+            supabase.auth.onAuthStateChange((event, session) => {
+                if (event === 'SIGNED_IN' && session) {
+                    currentUser = session.user;
+                    updateAuthUI();
+                    closeAuthModal();
+                } else if (event === 'SIGNED_OUT') {
+                    currentUser = null;
+                    updateAuthUI();
+                }
+            });
+        }
+
+        // Update Authentication UI
+        function updateAuthUI() {
+            if (currentUser) {
+                // User is logged in
+                authSignin.style.display = 'none';
+                authSignup.style.display = 'none';
+                userOrders.style.display = 'block';
+                authSignout.style.display = 'block';
+                
+                // Update profile icon to show user is logged in
+                profileIcon.innerHTML = '<i class="fas fa-user-check"></i>';
+                navProfile.innerHTML = '<i class="fas fa-user-check"></i> Profile';
+            } else {
+                // User is not logged in
+                authSignin.style.display = 'block';
+                authSignup.style.display = 'block';
+                userOrders.style.display = 'none';
+                authSignout.style.display = 'none';
+                
+                // Reset profile icon
+                profileIcon.innerHTML = '<i class="fas fa-user"></i>';
+                navProfile.innerHTML = '<i class="fas fa-user"></i> Profile';
+            }
+        }
+
+        // Initialize Quick View
+        function initQuickView() {
+            // Close quick view modal
+            quickViewClose.addEventListener('click', closeQuickView);
+            
+            // Quantity controls
+            quickViewDecrease.addEventListener('click', function() {
+                if (quickViewQuantityValue > 1) {
+                    quickViewQuantityValue--;
+                    quickViewQuantity.value = quickViewQuantityValue;
+                }
+            });
+
+            quickViewIncrease.addEventListener('click', function() {
+                quickViewQuantityValue++;
+                quickViewQuantity.value = quickViewQuantityValue;
+            });
+
+            // Add to cart from quick view
+            quickViewAddToCart.addEventListener('click', function() {
+                if (currentQuickViewProduct) {
+                    addToCart(
+                        currentQuickViewProduct.id,
+                        currentQuickViewProduct.title,
+                        currentQuickViewProduct.price,
+                        currentQuickViewProduct.image,
+                        quickViewQuantityValue,
+                        selectedSize
+                    );
+                    closeQuickView();
+                    showNotification(`${currentQuickViewProduct.title} added to cart!`);
+                }
+            });
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Cart functionality
+            cartIcon.addEventListener('click', openCart);
+            cartClose.addEventListener('click', closeCart);
+            continueShopping.addEventListener('click', closeCart);
+            checkoutBtn.addEventListener('click', openCheckout);
+            
+            // Checkout functionality
+            checkoutClose.addEventListener('click', closeCheckout);
+            backToCart.addEventListener('click', function() {
+                closeCheckout();
+                openCart();
+            });
+            nextToPayment.addEventListener('click', goToPaymentStep);
+            backToShipping.addEventListener('click', goToShippingStep);
+            backToShop.addEventListener('click', function() {
+                closeCheckout();
+                closeCart();
+            });
+            
+            // Navigation
+            hamburger.addEventListener('click', openNav);
+            navClose.addEventListener('click', closeNav);
+            overlay.addEventListener('click', function() {
+                closeNav();
+                closeCart();
+                closeCheckout();
+                closeQuickView();
+                closeAuthModal();
+                closeMobileFilters();
+            });
+            
+            // Pagination
+            paginationContainer.addEventListener('click', handlePaginationClick);
+            
+            // View options
+            document.querySelectorAll('.view-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const viewType = this.getAttribute('data-view');
+                    setViewType(viewType);
+                });
+            });
+            
+            // Sort options
+            document.getElementById('sort-select').addEventListener('change', function() {
+                sortProducts(this.value);
+            });
+            
+            // Filter functionality
+            document.getElementById('apply-filters').addEventListener('click', applyFilters);
+            document.getElementById('clear-filters').addEventListener('click', clearFilters);
+            
+            // Mobile filter functionality
+            mobileFiltersToggle.addEventListener('click', openMobileFilters);
+            mobileFilterClose.addEventListener('click', closeMobileFilters);
+            mobileFilterOverlay.addEventListener('click', closeMobileFilters);
+            mobileApplyFilters.addEventListener('click', applyMobileFilters);
+            mobileClearFilters.addEventListener('click', clearMobileFilters);
+            
+            // Newsletter form
+            document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+                this.reset();
+            });
+            
+            // Authentication
+            authClose.addEventListener('click', closeAuthModal);
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Auth forms
+            signinForm.addEventListener('submit', handleSignIn);
+            signupForm.addEventListener('submit', handleSignUp);
+            
+            // Auth switch
+            authSwitchBtn.addEventListener('click', function() {
+                const currentTab = document.querySelector('.auth-tab.active').getAttribute('data-tab');
+                if (currentTab === 'signin') {
+                    switchAuthTab('signup');
+                } else {
+                    switchAuthTab('signin');
+                }
+            });
+            
+            // User menu
+            profileIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                userMenu.classList.toggle('active');
+            });
+            
+            // User dropdown items
+            authSignin.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signin');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                openAuthModal();
+                switchAuthTab('signup');
+                userMenu.classList.remove('active');
+            });
+            
+            authSignout.addEventListener('click', function(e) {
+                e.preventDefault();
+                handleSignOut();
+                userMenu.classList.remove('active');
+            });
+            
+            userOrders.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Order history feature coming soon!');
+                userMenu.classList.remove('active');
+            });
+            
+            // Navigation profile button
+            navProfile.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (currentUser) {
+                    alert('Profile page coming soon!');
+                } else {
+                    openAuthModal();
+                    switchAuthTab('signin');
+                }
+                closeNav();
+            });
+        }
+
+        // Mobile Filter Functions
+        function openMobileFilters() {
+            mobileFiltersContainer.classList.add('active');
+            mobileFilterOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileFilters() {
+            mobileFiltersContainer.classList.remove('active');
+            mobileFilterOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function applyMobileFilters() {
+            // Get selected categories
+            const selectedCategories = Array.from(document.querySelectorAll('#mobile-filters-container input[data-filter="category"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // Get selected collections
+            const selectedCollections = Array.from(document.querySelectorAll('#mobile-filters-container input[data-filter="collection"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // Get price range
+            const minPrice = parseFloat(document.getElementById('mobile-min-price').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('mobile-max-price').value) || Infinity;
+            
+            // Filter products
+            filteredProducts = productsData.filter(product => {
+                const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(product.category);
+                const collectionMatch = selectedCollections.length === 0 || selectedCollections.includes(product.collection);
+                const priceMatch = product.price >= minPrice && product.price <= maxPrice;
+                
+                return categoryMatch && collectionMatch && priceMatch;
+            });
+            
+            currentPage = 1;
+            renderProducts();
+            closeMobileFilters();
+        }
+
+        function clearMobileFilters() {
+            // Uncheck all checkboxes in mobile filters
+            document.querySelectorAll('#mobile-filters-container .filter-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset price inputs
+            document.getElementById('mobile-min-price').value = '';
+            document.getElementById('mobile-max-price').value = '';
+            
+            // Reset products
+            filteredProducts = [...productsData];
+            currentPage = 1;
+            renderProducts();
+            closeMobileFilters();
+        }
+
+        // Authentication Functions
+        function openAuthModal() {
+            authModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resetAuthForms();
+        }
+
+        function switchAuthTab(tabName) {
+            // Update active tab
+            authTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update active form
+            authForms.forEach(form => {
+                form.classList.remove('active');
+                if (form.getAttribute('data-form') === tabName) {
+                    form.classList.add('active');
+                }
+            });
+            
+            // Update switch text and button
+            if (tabName === 'signin') {
+                authSwitchText.textContent = "Don't have an account?";
+                authSwitchBtn.textContent = "Sign Up";
+            } else {
+                authSwitchText.textContent = "Already have an account?";
+                authSwitchBtn.textContent = "Sign In";
+            }
+            
+            resetAuthForms();
+        }
+
+        function resetAuthForms() {
+            // Clear form inputs
+            document.getElementById('signin-email').value = '';
+            document.getElementById('signin-password').value = '';
+            document.getElementById('signup-name').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            document.getElementById('signup-confirm-password').value = '';
+            
+            // Clear error messages
+            signinError.textContent = '';
+            signinError.classList.remove('active');
+            signupError.textContent = '';
+            signupError.classList.remove('active');
+            signupSuccess.textContent = '';
+            signupSuccess.classList.remove('active');
+        }
+
+        async function handleSignIn(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                signinError.textContent = 'Please fill in all fields';
+                signinError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+                
+                if (error) {
+                    signinError.textContent = error.message;
+                    signinError.classList.add('active');
+                }
+            } catch (error) {
+                signinError.textContent = 'An unexpected error occurred';
+                signinError.classList.add('active');
+            }
+        }
+
+        async function handleSignUp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            // Basic validation
+            if (!name || !email || !password || !confirmPassword) {
+                signupError.textContent = 'Please fill in all fields';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                signupError.textContent = 'Passwords do not match';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            if (password.length < 6) {
+                signupError.textContent = 'Password must be at least 6 characters';
+                signupError.classList.add('active');
+                return;
+            }
+            
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: name
+                        }
+                    }
+                });
+                
+                if (error) {
+                    signupError.textContent = error.message;
+                    signupError.classList.add('active');
+                } else {
+                    signupSuccess.textContent = 'Registration successful! Please check your email to confirm your account.';
+                    signupSuccess.classList.add('active');
+                    signupError.classList.remove('active');
+                    
+                    // Clear form
+                    document.getElementById('signup-name').value = '';
+                    document.getElementById('signup-email').value = '';
+                    document.getElementById('signup-password').value = '';
+                    document.getElementById('signup-confirm-password').value = '';
+                }
+            } catch (error) {
+                signupError.textContent = 'An unexpected error occurred';
+                signupError.classList.add('active');
+            }
+        }
+
+        async function handleSignOut() {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+                console.error('Error signing out:', error);
+            }
+        }
+
+        // Paystack Integration Functions
+        function renderPaystackButton() {
+            // Remove any existing Paystack buttons
+            const existingContainer = document.getElementById('paystack-button-container');
+            if (existingContainer) {
+                existingContainer.innerHTML = '';
+            }
+            
+            // Calculate order total
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 200 ? 0 : 15;
+            const tax = subtotal * 0.1;
+            const total = subtotal + shipping + tax;
+            
+            // Create Paystack button
+            const paystackButton = document.createElement('button');
+            paystackButton.className = 'checkout-btn';
+            paystackButton.innerHTML = 'Pay with Paystack';
+            paystackButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                processPaystackPayment(total);
+            });
+            
+            document.getElementById('paystack-button-container').appendChild(paystackButton);
+        }
+
+        function processPaystackPayment(total) {
+            // Get user details from form
+            const email = document.getElementById('shipping-email').value;
+            const firstName = document.getElementById('shipping-first-name').value;
+            const lastName = document.getElementById('shipping-last-name').value;
+            
+            // Generate a unique reference
+            const reference = 'MANTARO_' + Math.floor((Math.random() * 1000000000) + 1);
+            
+            // Initialize Paystack handler
+            const handler = PaystackPop.setup({
+                key: PAYSTACK_PUBLIC_KEY,
+                email: email,
+                amount: Math.round(total * 100),
+                currency: 'USD',
+                ref: reference,
+                firstname: firstName,
+                lastname: lastName,
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Cart Items",
+                            variable_name: "cart_items",
+                            value: JSON.stringify(cart.map(item => ({
+                                name: item.title,
+                                quantity: item.quantity,
+                                price: item.price
+                            })))
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    completeOrderWithPaystack(response);
+                },
+                onClose: function() {
+                    alert('Payment was cancelled. You can try again.');
+                }
+            });
+            
+            handler.openIframe();
+        }
+
+        function completeOrderWithPaystack(response) {
+            // Move to confirmation step
+            document.querySelector('.checkout-step[data-step="2"]').classList.remove('active');
+            document.querySelector('.checkout-step[data-step="3"]').classList.add('active');
+            document.querySelector('.checkout-step-content[data-step="2"]').classList.remove('active');
+            document.querySelector('.checkout-step-content[data-step="3"]').classList.add('active');
+            
+            // Update order ID with Paystack reference
+            document.querySelector('.success-message p:nth-child(3)').innerHTML = 
+                `Order ID: <strong>#${response.reference}</strong>`;
+            
+            // Save order to Supabase if user is logged in
+            if (currentUser) {
+                saveOrderToSupabase(response);
+            }
+            
+            // Clear cart
+            cart = [];
+            localStorage.setItem('mantaro_cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        async function saveOrderToSupabase(response) {
+            try {
+                const { data, error } = await supabase
+                    .from('orders')
+                    .insert([
+                        {
+                            user_id: currentUser.id,
+                            order_id: response.reference,
+                            amount: response.amount / 100,
+                            status: 'completed',
+                            items: cart,
+                            shipping_address: {
+                                name: document.getElementById('shipping-first-name').value + ' ' + document.getElementById('shipping-last-name').value,
+                                address: document.getElementById('shipping-address').value,
+                                city: document.getElementById('shipping-city').value,
+                                state: document.getElementById('shipping-state').value,
+                                zip: document.getElementById('shipping-zip').value,
+                                country: document.getElementById('shipping-country').value
+                            }
+                        }
+                    ]);
+                
+                if (error) {
+                    console.error('Error saving order:', error);
+                }
+            } catch (error) {
+                console.error('Error saving order:', error);
+            }
+        }
+
+        // Modified Checkout Functions to Use Paystack
+        function goToPaymentStep() {
+            // Validate shipping form
+            const shippingForm = document.getElementById('shipping-form');
+            const inputs = shippingForm.querySelectorAll('input, select');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.style.borderColor = 'red';
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill in all shipping information.');
+                return;
+            }
+            
+            // Move to payment step
+            document.querySelector('.checkout-step[data-step="1"]').classList.remove('active');
+            document.querySelector('.checkout-step[data-step="2"]').classList.add('active');
+            document.querySelector('.checkout-step-content[data-step="1"]').classList.remove('active');
+            document.querySelector('.checkout-step-content[data-step="2"]').classList.add('active');
+            
+            // Render Paystack button
+            renderPaystackButton();
+            
+            // Calculate and update order summary
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 200 ? 0 : 15;
+            const tax = subtotal * 0.1;
+            
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-shipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+            document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${(subtotal + shipping + tax).toFixed(2)}`;
+        }
+
+        function goToShippingStep() {
+            // Move back to shipping step
+            document.querySelector('.checkout-step[data-step="2"]').classList.remove('active');
+            document.querySelector('.checkout-step[data-step="1"]').classList.add('active');
+            document.querySelector('.checkout-step-content[data-step="2"]').classList.remove('active');
+            document.querySelector('.checkout-step-content[data-step="1"]').classList.add('active');
+        }
+
+        // Quick View Functionality
+        function openQuickView(productId) {
+            const product = productsData.find(p => p.id == productId);
+            if (!product) return;
+
+            currentQuickViewProduct = product;
+            selectedSize = product.size;
+            quickViewQuantityValue = 1;
+
+            // Populate product details
+            quickViewMainImg.src = product.image;
+            quickViewTitle.textContent = product.title;
+            quickViewPrice.textContent = `$${product.price.toFixed(2)}`;
+            quickViewDescription.textContent = product.description;
+            quickViewCategory.textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+            quickViewCollection.textContent = formatCollectionName(product.collection);
+            quickViewQuantity.value = quickViewQuantityValue;
+
+            // Generate thumbnails
+            generateThumbnails(product);
+
+            // Generate size options
+            generateSizes();
+
+            // Show modal
+            quickViewModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            quickViewModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function generateThumbnails(product) {
+            quickViewThumbnails.innerHTML = '';
+            
+            const thumbnails = product.images || [product.image, product.image, product.image];
+            
+            thumbnails.forEach((thumb, index) => {
+                const thumbnail = document.createElement('div');
+                thumbnail.className = 'quick-view-thumbnail';
+                if (index === 0) thumbnail.classList.add('active');
+                
+                thumbnail.innerHTML = `<img src="${thumb}" alt="${product.title}">`;
+                
+                thumbnail.addEventListener('click', function() {
+                    quickViewMainImg.src = thumb;
+                    // Add a small loading indicator
+                    quickViewMainImg.style.opacity = '0.7';
+                    setTimeout(() => {
+                        quickViewMainImg.style.opacity = '1';
+                    }, 100);
+                    
+                    document.querySelectorAll('.quick-view-thumbnail').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+                
+                quickViewThumbnails.appendChild(thumbnail);
+            });
+        }
+
+        function generateSizes() {
+            quickViewSizes.innerHTML = '';
+            
+            const sizes = ['XS', 'S', 'M', 'L', 'XL'];
+            
+            sizes.forEach(size => {
+                const sizeElement = document.createElement('div');
+                sizeElement.className = 'quick-view-size';
+                sizeElement.textContent = size;
+                
+                if (size === currentQuickViewProduct.size) {
+                    sizeElement.classList.add('selected');
+                    selectedSize = size;
+                }
+                
+                sizeElement.addEventListener('click', function() {
+                    document.querySelectorAll('.quick-view-size').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedSize = size;
+                });
+                
+                quickViewSizes.appendChild(sizeElement);
+            });
+        }
+
+        function formatCollectionName(collection) {
+            const nameMap = {
+                'think-different': 'Think Different',
+                'believe': 'Believe in Yourself',
+                'avo': 'Aprils Very Own',
+                'entrepreneurs': 'Entrepreneurs',
+                'suits': 'Mantaro Suits',
+                'sports': 'Mantaro Sports',
+                'bikini': 'Bikini Collection'
+            };
+            
+            return nameMap[collection] || collection;
+        }
+
+        // Cart Functionality
+        function addToCart(id, title, price, image, quantity = 1, size = null) {
+            const existingItemIndex = cart.findIndex(item => 
+                item.id === id && 
+                item.size === size
+            );
+            
+            if (existingItemIndex !== -1) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({
+                    id: id,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: quantity,
+                    size: size
+                });
+            }
+            
+            localStorage.setItem('mantaro_cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            if (cartSidebar.classList.contains('active')) {
+                renderCartItems();
+            }
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        function openCart() {
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderCartItems();
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderCartItems() {
+            cartBody.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartBody.appendChild(emptyCartMessage);
+                cartFooter.style.display = 'none';
+                return;
+            }
+            
+            cartFooter.style.display = 'block';
+            emptyCartMessage.style.display = 'none';
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                let variantInfo = '';
+                if (item.size) {
+                    variantInfo = `<p class="cart-item-sample">Size: ${item.size}</p>`;
+                }
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.title}</h4>
+                        ${variantInfo}
+                        <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                        <div class="cart-item-actions">
+                            <div class="cart-item-quantity">
+                                <button class="cart-quantity-btn decrease-btn" data-index="${index}">-</button>
+                                <input type="text" class="cart-quantity-input" value="${item.quantity}" readonly>
+                                <button class="cart-quantity-btn increase-btn" data-index="${index}">+</button>
+                            </div>
+                            <button class="remove-item" data-index="${index}">Remove</button>
+                        </div>
+                    </div>
+                `;
+                
+                cartBody.appendChild(cartItem);
+            });
+            
+            cartSubtotal.textContent = `$${total.toFixed(2)}`;
+            
+            document.querySelectorAll('.decrease-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity--;
+                        localStorage.setItem('mantaro_cart', JSON.stringify(cart));
+                        renderCartItems();
+                        updateCartCount();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.increase-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart[index].quantity++;
+                    localStorage.setItem('mantaro_cart', JSON.stringify(cart));
+                    renderCartItems();
+                    updateCartCount();
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const itemName = cart[index].title;
+                    cart.splice(index, 1);
+                    localStorage.setItem('mantaro_cart', JSON.stringify(cart));
+                    renderCartItems();
+                    updateCartCount();
+                    showNotification(`${itemName} removed from cart`);
+                });
+            });
+        }
+
+        // Checkout Functionality
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some products before checking out.');
+                return;
+            }
+            
+            closeCart();
+            checkoutModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckout() {
+            checkoutModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navigation
+        function openNav() {
+            navSidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNav() {
+            navSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render Products
+        function renderProducts() {
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+            
+            productsGrid.innerHTML = '';
+            
+            if (productsToShow.length === 0) {
+                productsGrid.innerHTML = '<p class="no-products">No products match your filters.</p>';
+                return;
+            }
+            
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = `product-card ${currentView}-view`;
+                productCard.setAttribute('data-category', product.category);
+                productCard.setAttribute('data-collection', product.collection);
+                productCard.setAttribute('data-price', product.price);
+                
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.title}">
+                        <div class="product-overlay">
+                            <button class="btn quick-view" data-id="${product.id}">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-actions" style="margin-top: 15px;">
+                            <button class="btn add-to-cart" data-id="${product.id}" data-title="${product.title}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    const productTitle = this.getAttribute('data-title');
+                    const productPrice = parseFloat(this.getAttribute('data-price'));
+                    const productImage = this.getAttribute('data-image');
+                    
+                    addToCart(productId, productTitle, productPrice, productImage);
+                    showNotification(`${productTitle} added to cart!`);
+                });
+            });
+            
+            document.querySelectorAll('.quick-view').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    openQuickView(productId);
+                });
+            });
+            
+            updatePagination();
+            updateResultsCount();
+        }
+
+        // Update Pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            
+            paginationContainer.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            const prevButton = document.createElement('button');
+            prevButton.className = 'page-btn prev';
+            prevButton.textContent = 'Previous';
+            prevButton.disabled = currentPage === 1;
+            paginationContainer.appendChild(prevButton);
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = 'page-btn';
+                if (i === currentPage) pageButton.classList.add('active');
+                pageButton.textContent = i;
+                paginationContainer.appendChild(pageButton);
+            }
+            
+            const nextButton = document.createElement('button');
+            nextButton.className = 'page-btn next';
+            nextButton.textContent = 'Next';
+            nextButton.disabled = currentPage === totalPages;
+            paginationContainer.appendChild(nextButton);
+        }
+
+        // Handle Pagination Click
+        function handlePaginationClick(e) {
+            if (!e.target.classList.contains('page-btn')) return;
+            
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            
+            if (e.target.classList.contains('prev')) {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderProducts();
+                }
+            } else if (e.target.classList.contains('next')) {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderProducts();
+                }
+            } else if (!isNaN(parseInt(e.target.textContent))) {
+                currentPage = parseInt(e.target.textContent);
+                renderProducts();
+            }
+        }
+
+        // Update Results Count
+        function updateResultsCount() {
+            const startIndex = (currentPage - 1) * productsPerPage + 1;
+            const endIndex = Math.min(currentPage * productsPerPage, filteredProducts.length);
+            resultsCount.textContent = `Showing ${startIndex}-${endIndex} of ${filteredProducts.length} products`;
+        }
+
+        // Set View Type
+        function setViewType(viewType) {
+            currentView = viewType;
+            
+            document.querySelectorAll('.view-btn').forEach(button => {
+                button.classList.remove('active');
+                if (button.getAttribute('data-view') === viewType) {
+                    button.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.classList.remove('grid-view', 'list-view');
+                card.classList.add(`${viewType}-view`);
+            });
+            
+            productsGrid.classList.remove('grid-view', 'list-view');
+            productsGrid.classList.add(`${viewType}-view`);
+        }
+
+        // Sort Products
+        function sortProducts(sortValue) {
+            switch (sortValue) {
+                case 'newest':
+                    filteredProducts.sort((a, b) => b.id - a.id);
+                    break;
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    filteredProducts.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                default:
+                    filteredProducts = [...productsData];
+            }
+            
+            currentPage = 1;
+            renderProducts();
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const selectedCategories = Array.from(document.querySelectorAll('#filters-sidebar input[data-filter="category"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            const selectedCollections = Array.from(document.querySelectorAll('#filters-sidebar input[data-filter="collection"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            const minPrice = parseFloat(document.getElementById('min-price').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('max-price').value) || Infinity;
+            
+            filteredProducts = productsData.filter(product => {
+                const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(product.category);
+                const collectionMatch = selectedCollections.length === 0 || selectedCollections.includes(product.collection);
+                const priceMatch = product.price >= minPrice && product.price <= maxPrice;
+                
+                return categoryMatch && collectionMatch && priceMatch;
+            });
+            
+            currentPage = 1;
+            renderProducts();
+        }
+
+        // Clear Filters
+        function clearFilters() {
+            document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            document.getElementById('min-price').value = '';
+            document.getElementById('max-price').value = '';
+            
+            filteredProducts = [...productsData];
+            currentPage = 1;
+            renderProducts();
+        }
+
+        // Utility Functions
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
